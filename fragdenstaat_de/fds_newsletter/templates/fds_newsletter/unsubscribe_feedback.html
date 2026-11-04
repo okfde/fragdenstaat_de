@@ -1,16 +1,39 @@
 {% extends "base.html" %}
 {% load i18n %}
 {% load form_helper %}
+{% block title %}
+    {% translate "Unsubscribed" %}
+{% endblock title %}
 {% block app_body %}
-    <h1>
-        {% blocktrans trimmed %}
-            You successfully unsubscribed from {{ newsletter }}.
-        {% endblocktrans %}
-    </h1>
-    <p>{% trans "We'd love to know why you chose to unsubscribe." %}</p>
-    <form method="post" action="">
-        {% csrf_token %}
-        {% render_form form %}
-        <input type="submit" class="btn btn-primary" value="{% trans "Submit" %}">
-    </form>
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1>
+                {% blocktrans trimmed %}
+                    You successfully unsubscribed from {{ newsletter }}.
+                {% endblocktrans %}
+            </h1>
+            <div class="card mb-3">
+                <div class="card-header">{% translate "Clicked the wrong link?" %}</div>
+                <div class="card-body">
+                    <p>
+                        {% blocktranslate trimmed with email=subscriber.email %}
+                            We unsubscribed <strong>{{ email }}</strong>. If you did not intent for this to happen, you can undo
+                            it.
+                        {% endblocktranslate %}
+                        <form method="post"
+                              action="{% url 'newsletter_undo_unsubscribe' newsletter_slug=subscriber.newsletter.slug %}">
+                            {% csrf_token %}
+                            <button class="btn btn-primary" type="submit">{% translate "Re-subscribe now" %}</button>
+                        </form>
+                    </p>
+                </div>
+            </div>
+            <p>{% trans "We'd love to know why you chose to unsubscribe." %}</p>
+            <form method="post" action="">
+                {% csrf_token %}
+                {% render_form form %}
+                <input type="submit" class="btn btn-primary" value="{% trans " Submit" %}">
+            </form>
+        </div>
+    </div>
 {% endblock app_body %}
