@@ -54,5 +54,5 @@
     "vega-lite": "^6.4.3"
   },
   "prettier": "prettier-config-standard",
-  "packageManager": "pnpm@9.15.9"
+  "packageManager": "pnpm@12.21.0"
 }
