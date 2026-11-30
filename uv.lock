@@ -2136,7 +2136,7 @@ dev = [
 [[package]]
 name = "froide"
 version = "6.0.0"
-source = { git = "https://github.com/okfde/froide.git?rev=main#65bdbb3548bfe7a8691b9330b0dace95d71f48d0" }
+source = { git = "https://github.com/okfde/froide.git?rev=main#7281631a6849cc9f219036ce6bc58048e715c323" }
 dependencies = [
     { name = "celery" },
     { name = "channels" },
@@ -2219,7 +2219,7 @@ dependencies = [
 [[package]]
 name = "froide-evidencecollection"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/froide-evidencecollection.git?rev=main#4250af313e55904c0cc3da30563e5c7cc04395c8" }
+source = { git = "https://github.com/okfde/froide-evidencecollection.git?rev=main#3e0b98d0fdce732471b342a5ea82238328eebc04" }
 dependencies = [
     { name = "django-cms" },
     { name = "django-elasticsearch-dsl" },
