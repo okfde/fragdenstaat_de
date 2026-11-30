@@ -410,11 +410,7 @@ const setupShipping = (form: HTMLFormElement) => {
   giftField.addEventListener('change', updateShippingVisibility)
 }
 
-// Bootstrap logic
-const donationForm = document.querySelector('.donation-form')
-if (donationForm !== null) {
-  new DonationForm(donationForm as HTMLFormElement)
-
+const hideDonationLinks = () => {
   // Hide tagged donation links in header when there's a donation form on the page
   const donationLinks = document.querySelectorAll<HTMLElement>(
     '[data-donationlink]'
@@ -427,6 +423,19 @@ if (donationForm !== null) {
     link.classList.add('d-lg-none')
     link.classList.add('d-xl-none')
   })
+}
+
+// Bootstrap logic
+const donationForm = document.querySelector('.donation-form')
+if (donationForm !== null) {
+  new DonationForm(donationForm as HTMLFormElement)
+  hideDonationLinks()
+}
+
+const path = document.location.pathname
+const blockedPaths = ['/spenden/', '/spendenaufruf/', '/donate/', '/payment/']
+if (blockedPaths.some((p) => path.includes(p))) {
+  hideDonationLinks()
 }
 
 const shippingForm = document.querySelectorAll('.shipping-form')

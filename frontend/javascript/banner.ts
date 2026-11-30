@@ -54,6 +54,7 @@ function initializeBanner(banner: HTMLElement): boolean {
   const path = document.location.pathname
   const blockedPaths = [
     '/spenden/',
+    '/spendenaufruf/',
     '/donate/',
     '/gesendet/',
     '/sent/',
