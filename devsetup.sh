@@ -125,20 +125,25 @@ frontend() {
 
   echo "Installing frontend dependencies..."
 
-  # Link froide peer dependencies
-  for name in "${FROIDE_PEERS[@]}"; do
-    pnpm -C "$name" link "$PWD/froide"
-  done
-
-  # Link dependencies and install their dependencies
-  pnpm -C "$MAIN" link "${FRONTEND_DIR[@]/#/$PWD/}"
-  for name in "${FRONTEND_DIR[@]}"; do
-    pnpm -C "$name" install
-  done
+  link_frontend_repos
 
   # Install main project dependencies
   pnpm -C "$MAIN" install
 }
+
+link_frontend_repos() {  
+  # Link froide peer dependencies
+  for name in "${FROIDE_PEERS[@]}"; do
+    pnpm -C "./$name" link "$PWD/froide"
+  done
+
+  # Link dependencies and install their dependencies
+  pnpm -C "$MAIN" link "${FRONTEND_DIR[@]/#/$PWD/}"
+
+  for name in "${FRONTEND_DIR[@]}"; do
+    pnpm -C "$name" install
+  done
+} 
 
 upgrade_frontend_repos() {
   pushd "$MAIN"
