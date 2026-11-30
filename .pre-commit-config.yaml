@@ -26,7 +26,7 @@ repos:
         priority: 10
 
   - repo: https://github.com/fragdenstaat/pre-commit
-    rev: 86b4cdc9b7dc892154fb064d3c702d3ece9d5716
+    rev: 9ad919334a5b4437f54d6ecca8ac92a80d10f67c
     hooks:
       - id: django-blocktrans-trimmed
         priority: 10
@@ -38,5 +38,16 @@ repos:
         priority: 20
       - id: ensure-consistent-dependencies
         priority: 30
+        args:
+          - --replace=django-filingcabinet:@okfde/filingcabinet
+          - froide
+          - django-filingcabinet
+          - froide-food
+          - froide-exam
+          - froide-campaign
+          - froide-payment
+          - froide-legalaction
+          - froide-pressconference
+        pass_filenames: false
       - id: relink-frontend
         priority: 40
