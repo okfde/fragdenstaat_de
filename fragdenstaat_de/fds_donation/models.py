@@ -37,6 +37,7 @@ from taggit.managers import TaggableManager
 from taggit.models import TagBase, TaggedItemBase
 
 from froide.helper.spam import check_suspicious_request
+from froide.helper.utils import update_query_params
 
 from fragdenstaat_de.fds_newsletter.models import Subscriber
 
@@ -1238,13 +1239,9 @@ class EmailDonationButtonCMSPlugin(CMSPlugin):
     def get_context(self):
         action_url = self.action_url
         if not action_url:
-            action_url = reverse("fds_donation:donate")
-        if "?" in action_url:
-            action_url += "&"
-        else:
-            action_url += "?"
-
-        action_url += urlencode(
+            action_url = settings.SITE_URL + reverse("fds_donation:donate")
+        action_url = update_query_params(
+            action_url,
             {
                 "amount_presets": self.amount_presets,
                 "initial_amount": (
@@ -1259,8 +1256,9 @@ class EmailDonationButtonCMSPlugin(CMSPlugin):
                 "min_amount": str(self.min_amount),
                 "prefilled_amount": self.prefilled_amount,
                 "pk_placement": f"donationbutton-{self.pk}",
-            }
+            },
         )
+
         return {
             "action_label": self.action_label,
             "action_url": action_url,
