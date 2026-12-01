@@ -677,6 +677,13 @@ class FragDenStaatBase(German, Base):
         ("JH", "Jugend hackt"),
         ("GM", "Gemeinkosten"),
     ]
+    DONATION_DEFAULT_PURPOSES = [
+        ("", "Allgemein für FragDenStaat"),
+        ("ifgretten2026", "IFG retten 2026"),
+        ("Gegenrechtsschutz", "Gegenrechtsschutz"),
+        ("Überbrückungsfonds", "Überbrückungsfonds"),
+        ("Demokratie", "Demokratie"),
+    ]
     DONATION_BACKUP_URL = env("DONATION_BACKUP_URL")
     DONATION_BACKUP_CREDENTIALS = env("DONATION_BACKUP_CREDENTIALS")
 
