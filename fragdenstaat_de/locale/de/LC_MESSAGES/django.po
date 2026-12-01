@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-12-01 13:30+0000\n"
+"PO-Revision-Date: 2026-12-01 17:27+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -383,6 +383,10 @@ msgstr "Auto"
 #: fragdenstaat_de/fds_cms/templates/foirequest/cms_plugins/_map.html
 msgid "Awaiting response / Other"
 msgstr "Warte auf Antwort / Sonstiges"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/edit.html
+msgid "Back to campaign"
+msgstr "Zurück zur Spendenaktion"
 
 #: fragdenstaat_de/fds_cms/cms_plugins.py
 msgid "Back to your request"
@@ -1076,6 +1080,7 @@ msgid "Donation campaign status"
 msgstr "Status der Spendenaktion"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+#: fragdenstaat_de/fds_donation/views.py
 msgid "Donation campaigns"
 msgstr "Spendenaktionen"
 
@@ -1205,7 +1210,7 @@ msgstr "Leichte Sprache"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
-#: fragdenstaat_de/fds_mailing/admin.py
+#: fragdenstaat_de/fds_donation/views.py fragdenstaat_de/fds_mailing/admin.py
 msgid "Edit"
 msgstr "Bearbeiten"
 
@@ -2972,6 +2977,7 @@ msgstr "In Archiv veröffentlichen."
 msgid "Purple"
 msgstr "Lila"
 
+#: fragdenstaat_de/fds_donation/forms.py
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donor_detail.html
 msgid "Purpose"
 msgstr "Spendenzweck"
@@ -4129,6 +4135,10 @@ msgstr "Vega-Graphik"
 #: fragdenstaat_de/settings/base.py fragdenstaat_de/settings/cms.py
 msgid "Video header"
 msgstr "Video Header"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/donor_detail.html
+msgid "View and start donation campaigns"
+msgstr "Starte eine Spendenaktion"
 
 #: fragdenstaat_de/templates/organization/includes/organization_item.html
 msgid "View organization"

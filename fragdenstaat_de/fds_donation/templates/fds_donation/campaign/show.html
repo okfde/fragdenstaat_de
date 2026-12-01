@@ -1,6 +1,13 @@
 {% extends "cms/page_reduced.html" %}
 {% load i18n %}
+{% load thumbnail %}
 {% block title %}{{ campaign.title }}{% endblock %}
+{% block meta %}
+    {% if campaign.image %}
+        {% thumbnail campaign.image "ogimage" as og_image_url %}
+    {% endif %}
+    {% with image_url=og_image_url title=campaign.title %}{{ block.super }}{% endwith %}
+{% endblock %}
 {% block extra_head %}
     <meta name="robots" content="noindex" />
     {% if campaign.theme and campaign.theme.css_vars %}
@@ -12,6 +19,9 @@
     {% endif %}
 {% endblock %}
 {% block app_body %}
+    {% if can_edit %}
+        {% include "snippets/breadcrumbs.html" %}
+    {% endif %}
     {% if campaign.theme and campaign.theme.background_image %}
         <div class="hero-image"style="max-height: 400px;">
             {% include "fds_cms/includes/picture.html" with picture=campaign.theme.background_image columns="col-12" classes="hero-image-img" %}
@@ -38,7 +48,7 @@
                         <div class="card-body">
                             <div class="row">
                                 <div class="col-lg-6">
-                                    {% if campaign.public and not not_started and not has_ended %}
+                                    {% if is_live %}
                                         <h3>{% translate "Your campaign is live!" %}</h3>
                                         {% if campaign.end_date %}
                                             <p>
@@ -70,7 +80,7 @@
                                            class="btn btn-primary">{% translate "Edit" %}</a>
                                     </p>
                                 </div>
-                                {% if campaign.public and not not_started and not has_ended %}
+                                {% if is_live %}
                                     <div class="col-lg-6">
                                         <h3>{% translate "Share your donation campaign" %}</h3>
                                         <p>
@@ -122,8 +132,6 @@
                             </div>
                         {% endfor %}
                     </div>
-                {% else %}
-                    No donations
                 {% endif %}
             </div>
         </div>

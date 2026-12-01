@@ -241,7 +241,7 @@ def quick_donation(request):
     )
 
 
-def get_base_breadcrumb(donor):
+def get_base_breadcrumb():
     return Breadcrumbs(
         items=[(_("My donations"), reverse("fds_donation:donor"))], color="yellow-200"
     )
@@ -368,7 +368,7 @@ class DonorView(DonorMixin, DetailView, BreadcrumbView):
         return super().render_to_response(context, **response_kwargs)
 
     def get_breadcrumbs(self, context):
-        return get_base_breadcrumb(context["object"])
+        return get_base_breadcrumb()
 
 
 class DonorChangeView(DonorMixin, UpdateView, BreadcrumbView):
@@ -381,7 +381,7 @@ class DonorChangeView(DonorMixin, UpdateView, BreadcrumbView):
         return super().form_valid(form)
 
     def get_breadcrumbs(self, context):
-        return get_base_breadcrumb(context["object"]) + [
+        return get_base_breadcrumb() + [
             (_("Change your details"), context["object"].get_absolute_change_url())
         ]
 
@@ -407,7 +407,7 @@ class DonorChangeEmailView(DonorMixin, UpdateView, BreadcrumbView):
         return redirect("fds_donation:donor")
 
     def get_breadcrumbs(self, context):
-        return get_base_breadcrumb(context["object"]) + [
+        return get_base_breadcrumb() + [
             (
                 _("Change your email address"),
                 reverse("fds_donation:donor-change_email"),
@@ -465,7 +465,7 @@ class DonorDonationActionView(DonorMixin, UpdateView, BreadcrumbView):
 
     def get_breadcrumbs(self, context):
         if context.get("has_donation", True):
-            return get_base_breadcrumb(context["object"]) + [
+            return get_base_breadcrumb() + [
                 (_("Donate"), context["object"].get_absolute_donate_url())
             ]
         return []
@@ -660,7 +660,15 @@ def donation_campaigns(request):
     return render(
         request,
         "fds_donation/campaign/list.html",
-        {"campaigns": campaigns, "form": form},
+        {
+            "campaigns": campaigns,
+            "form": form,
+            "breadcrumbs_background": "yellow-200",
+            "breadcrumbs": get_base_breadcrumb().items
+            + [
+                _("Donation campaigns"),
+            ],
+        },
     )
 
 
@@ -710,6 +718,13 @@ def edit_donation_campaign(request, slug):
         {
             "campaign": campaign,
             "form": form,
+            "breadcrumbs_background": "yellow-200",
+            "breadcrumbs": get_base_breadcrumb().items
+            + [
+                (_("Donation campaigns"), reverse("fds_donation:campaigns")),
+                (campaign.title, campaign.get_absolute_url()),
+                _("Edit"),
+            ],
         },
     )
 
@@ -782,12 +797,24 @@ def show_donation_campaign(request, slug):
             return redirect(order.get_absolute_payment_url(method))
 
     qrcode_data_uri = None
-    if can_edit:
+    is_live = campaign.public and not not_started and not has_ended
+    if can_edit and is_live:
         img = qrcode.make(campaign.get_url(), border=2)
         img_bytes = BytesIO()
         img.save(img_bytes, format="PNG")
         qrcode_base64 = base64.b64encode(img_bytes.getvalue()).decode("utf-8")
         qrcode_data_uri = f"data:image/png;base64,{qrcode_base64}"
+
+    extra_breadcrumbs = {}
+    if can_edit:
+        extra_breadcrumbs = {
+            "breadcrumbs_background": "yellow-200",
+            "breadcrumbs": get_base_breadcrumb().items
+            + [
+                (_("Donation campaigns"), reverse("fds_donation:campaigns")),
+                campaign.title,
+            ],
+        }
 
     campaign_donations = campaign.donations.filter(donation__completed=True)
 
@@ -811,9 +838,11 @@ def show_donation_campaign(request, slug):
             "not_started": not_started,
             "has_ended": has_ended,
             "can_edit": can_edit,
+            "is_live": is_live,
             "form": form,
             "total_amount": total_amount,
             "goal_percentage": goal_percentage,
             "qrcode_data_uri": qrcode_data_uri,
-        },
+        }
+        | extra_breadcrumbs,
     )

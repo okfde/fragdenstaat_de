@@ -4,12 +4,16 @@
 {% block title %}{{ campaign.title }}{% endblock %}
 {% block app_body %}
     <h1>{% translate "Edit your donation campaign" %}</h1>
+    <p>
+        <a class="btn btn-secondary btn-sm"
+           href="{{ campaign.get_absolute_url }}">{% translate "Back to campaign" %}</a>
+    </p>
     <form action="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
           method="POST"
           enctype="multipart/form-data">
         {% csrf_token %}
         {% render_form form %}
-        <p>
+        <p class="text-end">
             <button type="submit" class="btn btn-primary">{% translate "Save changes" %}</button>
         </p>
     </form>

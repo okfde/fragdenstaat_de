@@ -31,6 +31,7 @@
             {% endif %}
             <a href="{% url "fds_donation:donor-change_email" %}"
                class="action-link arrow">{% trans "Update your email address" %}</a>
+            <a href="{% url "fds_donation:campaigns" %}" class="action-link arrow">{% trans "View and start donation campaigns" %}</a>
             {% page_url "help:donations" as help_donations_url %}
             <a href="{{ help_donations_url }}" class="action-link arrow">{% trans "Frequent questions & contact" %}</a>
         </div>
