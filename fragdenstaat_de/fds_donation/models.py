@@ -817,7 +817,7 @@ class Donation(models.Model):
         return urlencode(query)
 
     def get_success_url(self):
-        if self.extra_action_url and not self.extra_action_label:
+        if self.extra_action_url:
             url = self.extra_action_url
             query = self.get_success_url_query()
             return "%s?%s" % (url, query)
