@@ -91,6 +91,9 @@
         </div>
     </fieldset>
 {% endif %}
+{% if form.extra_include %}
+    {% include form.extra_include %}
+{% endif %}
 <div class="row mt-3">
     <div class="col-12 col-md-6 text-end ms-auto d-grid gap-2">
         {% if form.test %}

@@ -1,0 +1,131 @@
+{% extends "cms/page_reduced.html" %}
+{% load i18n %}
+{% block title %}{{ campaign.title }}{% endblock %}
+{% block extra_head %}
+    <meta name="robots" content="noindex" />
+    {% if campaign.theme and campaign.theme.css_vars %}
+        <style>
+        :root {
+            {{ campaign.theme.render_css_vars }}
+        }
+        </style>
+    {% endif %}
+{% endblock %}
+{% block app_body %}
+    {% if campaign.theme and campaign.theme.background_image %}
+        <div class="hero-image"style="max-height: 400px;">
+            {% include "fds_cms/includes/picture.html" with picture=campaign.theme.background_image columns="col-12" classes="hero-image-img" %}
+            <header class="d-flex text-white justify-content-center align-items-center text-center container"
+                    style="text-shadow: 0 0 6px rgba(0,0,0,0.8)">
+                <h1 class="display-2 fw-bold">{{ campaign.title }}</h1>
+            </header>
+        </div>
+    {% endif %}
+    <div class="container{% if campaign.theme.background_image %} mt-n5 mb-3{% else %} my-3{% endif %}">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                {% if not campaign.theme.background_image %}<h1 class="text-center">{{ campaign.title }}</h1>{% endif %}
+                {% if campaign.image %}
+                    <div class="row justify-content-center">
+                        <div class="col-lg-6 col-sm-8">
+                            <img alt="" src="{{ campaign.image.url }}" class="img-fluid" />
+                        </div>
+                    </div>
+                {% endif %}
+                {% if can_edit %}
+                    <div class="card my-3">
+                        <div class="card-header">{% translate "Donation campaign status" %}</div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    {% if campaign.public and not not_started and not has_ended %}
+                                        <h3>{% translate "Your campaign is live!" %}</h3>
+                                        {% if campaign.end_date %}
+                                            <p>
+                                                {% blocktranslate trimmed with date=campaign.end_date|date:"SHORT_DATE_FORMAT" %}
+                                                    Your campaign will end after {{ date }}.
+                                                {% endblocktranslate %}
+                                            </p>
+                                        {% endif %}
+                                    {% endif %}
+                                    {% if not campaign.public %}
+                                        <h3>{% translate "Your campaign is in draft mode." %}</h3>
+                                    {% elif not_started %}
+                                        <p>
+                                            {% blocktranslate trimmed with date=campaign.start_date|date:"SHORT_DATE_FORMAT" %}
+                                                Your campaign has not reached its start date yet.
+                                                It will start on {{ date }}.
+                                            {% endblocktranslate %}
+                                        </p>
+                                    {% elif has_ended %}
+                                        <p>
+                                            {% blocktranslate trimmed with date=campaign.end_date|date:"SHORT_DATE_FORMAT" %}
+                                                Your campaign has reached its end date.
+                                                It ended after {{ date }}.
+                                            {% endblocktranslate %}
+                                        </p>
+                                    {% endif %}
+                                    <p>
+                                        <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
+                                           class="btn btn-primary">{% translate "Edit" %}</a>
+                                    </p>
+                                </div>
+                                {% if campaign.public and not not_started and not has_ended %}
+                                    <div class="col-lg-6">
+                                        <h3>{% translate "Share your donation campaign" %}</h3>
+                                        <p>
+                                            <a href="#!"
+                                               class="btn btn-outline-primary copy-text"
+                                               data-copy-text="{{ campaign.get_url }}">
+                                                <i class="fa fa-clipboard"></i>
+                                                {% trans "Copy link to clipboard" %}
+                                            </a>
+                                        </p>
+                                        <details>
+                                            <summary>{% translate "Show QR Code" %}</summary>
+                                            <img alt="{% translate "QR Code" %}"
+                                                 src="{{ qrcode_data_uri }}"
+                                                 class="img-fluid"
+                                                 style="max-width: 300px" />
+                                        </details>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+                {% if campaign.goal_amount %}
+                    <div class="my-3">
+                        {% include "fds_donation/cms_plugins/donation_progress_bar.html" with amount=total_amount donation_goal=campaign.goal_amount percentage=goal_percentage %}
+                    </div>
+                {% endif %}
+                <p class="lead">{{ campaign.description|linebreaksbr }}</p>
+                <div class="card my-3 border-primary">
+                    <div class="card-body">{% include "fds_donation/forms/_donation_form.html" %}</div>
+                </div>
+                {% if donations %}
+                    <h2 id="donations"class="mt-5">{% translate "Donations" %}</h2>
+                    <div class="row">
+                        {% for donation in donations %}
+                            <div class="col-12 col-md-6">
+                                <div class="card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">
+                                            {% translate "Anonymous" as anonymous %}
+                                            {% blocktranslate trimmed with amount=donation.donation.formatted_amount name=donation.comment_name|default:anonymous %}
+                                                {{ amount }} by {{ name }}
+                                            {% endblocktranslate %}
+                                        </h5>
+                                        {% if donation.comment_text %}<p class="card-text">{{ donation.comment_text }}</p>{% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    No donations
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

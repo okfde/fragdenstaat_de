@@ -1,0 +1,13 @@
+{% extends "cms/page_reduced.html" %}
+{% load i18n %}
+{% block extra_head %}<meta name="robots" content="noindex" />{% endblock %}
+{% block body %}
+    <div class="container my-3">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                {% block app_body %}
+                {% endblock app_body %}
+            </div>
+        </div>
+    </div>
+{% endblock body %}

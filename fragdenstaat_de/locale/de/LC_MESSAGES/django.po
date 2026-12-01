@@ -11,8 +11,9 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-11-11 13:08+0000\n"
+"PO-Revision-Date: 2026-12-01 13:30+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
+"Language-Team: \n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -23,6 +24,11 @@ msgstr ""
 #: fragdenstaat_de/fds_mailing/admin.py
 msgid " (copy)"
 msgstr " (Kopie)"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+#, python-format
+msgid "%(amount)s by %(name)s"
+msgstr "%(amount)s von %(name)s"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/cms_plugins/donation_progress_bar.html
 #, python-format
@@ -66,6 +72,11 @@ msgstr "%(n)s Artikel"
 #, python-format
 msgid "%(name)s has not added a signature to their account, so you cannot send a fax."
 msgstr "%(name)s hat keine Unterschrift im Konto hinterlegt, daher können Sie kein Fax senden."
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+#, python-format
+msgid "%(newsletter)s"
+msgstr "%(newsletter)s"
 
 #: fragdenstaat_de/fds_cms/templates/fds_cms/social_meta.html
 #, python-format
@@ -159,6 +170,10 @@ msgstr "Kontoinhaber"
 msgid "Ad will be inserted here"
 msgstr "Werbebanner wird an dieser Stelle eingefügt"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/_extra_fields.html
+msgid "Add a greeting if you like"
+msgstr "Füge einen Gruß hinzu, wenn du magst"
+
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donor_detail.html
 msgid "Add another donation"
 msgstr "Weitere Spende hinzufügen"
@@ -246,6 +261,10 @@ msgid "Amount from - to:"
 msgstr "Betrag von - bis:"
 
 #: fragdenstaat_de/fds_donation/forms.py
+msgid "Amount in Euro"
+msgstr "Betrag in Euro"
+
+#: fragdenstaat_de/fds_donation/forms.py
 msgid "Amount in Euro, comma as decimal separator"
 msgstr "Betrag in Euro, Komma als Dezimaltrenner"
 
@@ -272,6 +291,10 @@ msgstr "Vorgänger"
 #: fragdenstaat_de/fds_cms/models.py
 msgid "Animation when closing banner"
 msgstr "Schließanimation"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Anonymous"
+msgstr "Anonym"
 
 #: fragdenstaat_de/fds_newsletter/forms.py
 msgid "Anything else you want to tell us?"
@@ -615,6 +638,10 @@ msgstr "Spalte %s"
 msgid "Column Teaser Three"
 msgstr "Spalte Teaser Drei"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Comma separated list of donation amounts that will be shown as buttons on the campaign page."
+msgstr "Komma-separierte Liste von Spendenbeträgen, die als Auswahl auf der Kampagnenseite zu sehen sind."
+
 #: fragdenstaat_de/fds_newsletter/models.py
 msgid "Comment"
 msgstr "Kommentar"
@@ -706,6 +733,10 @@ msgstr "Cookie-Gruppen, zu denen dieser Pixel gehört."
 msgid "Cookies"
 msgstr "Cookies"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Copy link to clipboard"
+msgstr "Link in Zwischenablage kopieren"
+
 #: fragdenstaat_de/fds_blog/templates/fds_blog/includes/share_article.html
 msgid "Copy short link"
 msgstr "Kurzlink kopieren"
@@ -731,6 +762,10 @@ msgstr "Land"
 #: fragdenstaat_de/fds_mailing/templates/admin/fds_mailing/mailing/change_list.html
 msgid "Create Mailing from CSV"
 msgstr "Mailing aus CSV erstellen"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+msgid "Create a donation campaign"
+msgstr "Starte eine Spendenaktion"
 
 #: fragdenstaat_de/templates/account/login.html
 msgid "Create a new account to create FOI requests or manage your donations!"
@@ -893,7 +928,7 @@ msgstr "Demokratie"
 msgid "Denmark"
 msgstr "Dänemark"
 
-#: fragdenstaat_de/fds_events/models.py
+#: fragdenstaat_de/fds_donation/forms.py fragdenstaat_de/fds_events/models.py
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -929,6 +964,10 @@ msgstr "Erkenne Dauerspenden bei Spender*innen…"
 #: fragdenstaat_de/fds_easylang/templates/fds_easylang/easylang_toggle.html
 msgid "Disable easy language"
 msgstr "Leichte Sprache ausschalten"
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Displayed name"
+msgstr "Angezeigter Name"
 
 #: fragdenstaat_de/templates/admin/base_site.html
 msgid "Django administration"
@@ -1013,12 +1052,32 @@ msgid "Donation Progress Bar"
 msgstr "Fortschrittsbalken für Spenden"
 
 #: fragdenstaat_de/fds_donation/forms.py
+msgid "Donation amount presets"
+msgstr "Vorschläge für den Spendenbetrag"
+
+#: fragdenstaat_de/fds_donation/forms.py
 msgid "Donation amount:"
 msgstr "Spendenbetrag:"
 
 #: fragdenstaat_de/fds_blog/models.py
 msgid "Donation banner"
 msgstr "Spenden-Banner"
+
+#: fragdenstaat_de/fds_donation/views.py
+msgid "Donation campaign has ended."
+msgstr "Die Spendenaktion ist beendet."
+
+#: fragdenstaat_de/fds_donation/views.py
+msgid "Donation campaign has not started yet."
+msgstr "Die Spendenaktion hat noch nicht angefangen."
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Donation campaign status"
+msgstr "Status der Spendenaktion"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+msgid "Donation campaigns"
+msgstr "Spendenaktionen"
 
 #: fragdenstaat_de/fds_donation/admin.py
 msgid "Donation count"
@@ -1042,6 +1101,10 @@ msgstr "Dein Dankeschön"
 msgid "Donation gift order inventory warning: {name}"
 msgstr "Warnung zum Spendengeschenk-Lagerbestand: {name}"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Donation goal"
+msgstr "Spendenziel"
+
 #: fragdenstaat_de/fds_donation/templates/fds_donation/cms_plugins/donation_progress_bar.html
 msgid "Donation progress"
 msgstr "Spendenfortschritt"
@@ -1053,6 +1116,7 @@ msgstr "Verwendungszweck"
 #: fragdenstaat_de/fds_donation/cms_plugins.py
 #: fragdenstaat_de/fds_donation/templates/admin/fds_donation/donor/change_form.html
 #: fragdenstaat_de/fds_donation/templates/admin/fds_donation/recurrence/change_form.html
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
 msgid "Donations"
 msgstr "Spenden"
 
@@ -1127,10 +1191,20 @@ msgstr "E-Mail-Body"
 msgid "E-mail address"
 msgstr "E-Mail"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "E.g. 5,10,20,50"
+msgstr "z.B. 5, 10, 20, 50"
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "E.g. your first name"
+msgstr "Z.B. dein Vorname"
+
 #: fragdenstaat_de/fds_easylang/templates/fds_easylang/easylang_toggle.html
 msgid "Easy language"
 msgstr "Leichte Sprache"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
 #: fragdenstaat_de/fds_mailing/admin.py
 msgid "Edit"
 msgstr "Bearbeiten"
@@ -1152,6 +1226,10 @@ msgstr "Diesen Artikel bearbeiten"
 #: fragdenstaat_de/fds_events/cms_toolbars.py
 msgid "Edit this event"
 msgstr "Diesen Termin bearbeiten"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/edit.html
+msgid "Edit your donation campaign"
+msgstr "Bearbeite deine Spendenaktion"
 
 #: fragdenstaat_de/theme/cms_plugins.py
 msgid "Eight"
@@ -1224,6 +1302,10 @@ msgstr "Leichte Sprache einschalten"
 msgid "End"
 msgstr "Ende"
 
+#: fragdenstaat_de/fds_donation/admin.py
+msgid "End date"
+msgstr "End-Datum"
+
 #: fragdenstaat_de/fds_blog/model_bases.py
 msgid "End date of publication."
 msgstr "Enddatum der Veröffentlichung."
@@ -1283,6 +1365,10 @@ msgstr "Termine CMS-App"
 #: fragdenstaat_de/fds_events/cms_toolbars.py
 msgid "Events overview"
 msgstr "Terminübersicht"
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Everything is ready"
+msgstr "Alles bereit"
 
 #: fragdenstaat_de/fds_mailing/preview.py
 msgid "Example Action label!"
@@ -1566,6 +1652,10 @@ msgstr "Grau Dunkel"
 #: fragdenstaat_de/fds_cms/models.py
 msgid "Great on mobile devices."
 msgstr "Funktioniert gut bei mobilen Geräten."
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Greeting"
+msgstr "Gruß"
 
 #: fragdenstaat_de/fds_blog/models.py
 msgid "Grid"
@@ -1880,6 +1970,10 @@ msgstr "Wenn Sie sich für den Newsletter entscheiden, dann erhalten Sie E-Mails
 msgid "If you want to change the payment method, please cancel your recurring donation and create a new one here."
 msgstr "Wenn Du die Zahlungsart ändern willst, kündige bitte Deine Dauerspende und lege hier eine neue an."
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Image"
+msgstr "Bild"
+
 #: fragdenstaat_de/fds_fximport/templates/fds_fximport/import_frag.html
 msgid "Import Message from Frontex"
 msgstr "Nachricht von Frontex importieren"
@@ -2056,6 +2150,10 @@ msgstr "Einstiegsabsatz"
 msgid "Learn more"
 msgstr "Mehr erfahren"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Leave unchecked to keep this a draft."
+msgstr "Ohne Haken ist die Seite im Entwurfsmodus."
+
 #: fragdenstaat_de/fds_cms/models.py
 msgid "Left"
 msgstr "Links"
@@ -2166,6 +2264,10 @@ msgstr "Stellen Sie vor Veröffentlichung sicher, dass diese Angaben stimmen. Ni
 #: fragdenstaat_de/fds_donation/templates/fds_donation/includes/recurrence.html
 msgid "Manage your PayPal subscriptions"
 msgstr "Paypal-Zahlungen verwalten"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+msgid "Manage your subscriptions"
+msgstr "Verwalte deine Abos"
 
 #: fragdenstaat_de/fds_cms/models.py
 msgid "Map points template"
@@ -2565,6 +2667,14 @@ msgstr "OpenSearch Suchfeld"
 msgid "Optional contact"
 msgstr "Optionale Kontaktmöglichkeit"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Optional."
+msgstr "Optional."
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Optionally set a donation goal that you want to reach."
+msgstr "Optional kannst du ein Spendenziel setzen, das du erreichen möchtest."
+
 #: fragdenstaat_de/templates/error_base.html
 msgid "Or, read some of our recent articles:"
 msgstr "Oder lesen Sie einen unserer aktuellen Artikel:"
@@ -2866,6 +2976,10 @@ msgstr "Lila"
 msgid "Purpose"
 msgstr "Spendenzweck"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "QR Code"
+msgstr "QR-Code"
+
 #: fragdenstaat_de/templates/foirequest/body/body.html
 msgid "Questionnaire"
 msgstr "Fragebogen"
@@ -3060,6 +3174,14 @@ msgstr "SVG-Bild"
 #: fragdenstaat_de/fds_donation/forms.py
 msgid "Salutation"
 msgstr "Anrede"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/edit.html
+msgid "Save changes"
+msgstr "Änderungen speichern"
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Say something nice!"
+msgstr "Schreib etwas nettes!"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/includes/banktransfer_instructions.html
 msgid "Scan this QR code using your banking app."
@@ -3318,6 +3440,10 @@ msgstr "Teilen-Links"
 msgid "Share article"
 msgstr "Artikel teilen"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Share your donation campaign"
+msgstr "Teile deine Spendenaktion"
+
 #: fragdenstaat_de/fds_donation/templates/fds_donation/forms/_donation_form_shipping.html
 msgid "Shipping details"
 msgstr "Versandadresse"
@@ -3325,6 +3451,10 @@ msgstr "Versandadresse"
 #: fragdenstaat_de/fds_events/models.py
 msgid "Short description, will be shown in the list view"
 msgstr "Kurze Beschreibung, die in der Liste angezeigt wird"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Show QR Code"
+msgstr "Zeige QR-Code"
 
 #: fragdenstaat_de/templates/foirequest/body/actions/send_message.html
 msgid "Show fax sending options"
@@ -3415,9 +3545,17 @@ msgstr "Spanien"
 msgid "Start"
 msgstr "Beginn"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+msgid "Start a new donation campaign!"
+msgstr "Starte eine neue Spendenaktion!"
+
 #: fragdenstaat_de/fds_donation/admin.py
 msgid "Start date"
 msgstr "Startdatum"
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Start date cannot be after end date."
+msgstr "Start-Datum kann nicht nach dem End-Datum sein."
 
 #: fragdenstaat_de/fds_blog/model_bases.py
 msgid "Start date of publication. Used to build the entry's URL."
@@ -3722,6 +3860,10 @@ msgstr "Die Summe der Gruppen darf nicht größer als 100 sein. Du hast {total} 
 msgid "The topics are not interesting to me"
 msgstr "Ich finde die Themen nicht interessent"
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Theme"
+msgstr "Design"
+
 #: fragdenstaat_de/fds_events/templates/fds_events/event_list.html
 msgid "There are currently no upcoming events."
 msgstr "Gerade gibt es keine neuen Termine."
@@ -3758,11 +3900,15 @@ msgstr "Diese Nachricht wurde bereits von Frontex importiert."
 msgid "This message is part of a continuous mailing that tracks transactional messages."
 msgstr "Diese Nachricht ist Teil eines kontinuierlichen Mailings, das transaktionale Nachrichten mitschreibt."
 
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "This will be shown to the donors."
+msgstr "Dies wird den Spender*innen angezeigt."
+
 #: fragdenstaat_de/theme/cms_plugins.py
 msgid "Three"
 msgstr "Drei"
 
-#: fragdenstaat_de/fds_events/models.py
+#: fragdenstaat_de/fds_donation/forms.py fragdenstaat_de/fds_events/models.py
 msgid "Title"
 msgstr "Titel"
 
@@ -3851,6 +3997,18 @@ msgstr "Einheit"
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe.html
 msgid "Unsubscribe"
 msgstr "Abbestellen"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+msgid "Unsubscribe completely"
+msgstr "Komplett abbstellen"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+msgid "Unsubscribe from this topic"
+msgstr "Thema abbstellen"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+msgid "Unsubscribed"
+msgstr "Abbestellt"
 
 #: fragdenstaat_de/fds_newsletter/admin.py
 msgid "Unsubscribed date"
@@ -4082,6 +4240,15 @@ msgstr "Du bist mit einem anderen Konto eingeloggt als das, was mit dem Spenderp
 msgid "You are paying with {method}."
 msgstr "Du nutzt zur Zahlung {method}."
 
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+#, python-format
+msgid "You are subscribed with <strong>%(email)s</strong>."
+msgstr "Du bist mit <strong>%(email)s</strong> abonniert."
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "You can add a JPG image to your campaign page."
+msgstr "Du kannst deiner Aktionsseite ein JPG-Bild hinzufügen."
+
 #: fragdenstaat_de/fds_donation/templates/fds_donation/includes/recurrence.html
 msgid "You can adjust or cancel your donation by changing the standing order with your bank."
 msgstr "Du kannst deine Spende ändern oder kündigen, indem du den Dauerauftrag bei Deiner Bank anpasst."
@@ -4109,6 +4276,10 @@ msgstr "Du kannst nur eine Überweisungsspende gleichzeitig auswählen."
 #: fragdenstaat_de/theme/admin.py
 msgid "You can only send to one user at a time."
 msgstr "Sie können mit dieser Aktion nur ein:e Nutzer*in adressieren."
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+msgid "You can unsubscribe from these topics"
+msgstr "Du kannst dich von diesen Themen abmelden"
 
 #: fragdenstaat_de/fds_donation/views.py
 msgid "You cannot access this donor with the current account."
@@ -4145,6 +4316,10 @@ msgid "You have to decide."
 msgstr "Du musst dich entscheiden."
 
 #: fragdenstaat_de/fds_donation/views.py
+msgid "You need to be logged in as a donor or user to create a donation campaign."
+msgstr "Du musst als Spender*in oder Nutzer*in eingeloggt sein, um eine Spendenaktion zu erstellen."
+
+#: fragdenstaat_de/fds_donation/views.py
 msgid "You need to be logged in as a donor to order a donation gift. Please request a login link first."
 msgstr "Du musst in deinem Spendenprofil eingeloggt sein, um ein Spendengeschenk zu bestellen. Bitte fordere zuerst einen Login-Link an."
 
@@ -4174,6 +4349,29 @@ msgstr "Dein Betrag ist zu groß für diese Zahlungsmethode. Bitte wähle eine a
 msgid "Your browser doesn't support this video format."
 msgstr "Ihr Browser unterstützt diese Video-Format nicht."
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+#, python-format
+msgid "Your campaign has not reached its start date yet. It will start on %(date)s."
+msgstr "Deine Spendenaktion hat ihr Start-Datum noch nicht erreicht. Sie wird am %(date)s beginnen."
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+#, python-format
+msgid "Your campaign has reached its end date. It ended after %(date)s."
+msgstr "Deine Spendenaktion hat ihr End-Datum erreicht. Sie endete nach dem %(date)s."
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Your campaign is in draft mode."
+msgstr "Deine Spendenaktion ist im Entwurfsmodus."
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Your campaign is live!"
+msgstr "Deine Spendenaktion ist bereit!"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+#, python-format
+msgid "Your campaign will end after %(date)s."
+msgstr "Deine Spendenaktion wird nach dem %(date)s enden."
+
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donor_change_email.html
 msgid "Your current email address is:"
 msgstr "Deine aktuelle E-Mail-Adresse ist:"
@@ -4185,6 +4383,10 @@ msgstr "Persönliche Daten"
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donor_detail.html
 msgid "Your donation"
 msgstr "Deine Spende"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
+msgid "Your donation campaigns"
+msgstr "Deine Spendenaktionen"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/forms/_donation_form.html
 #: fragdenstaat_de/fds_donation/templates/fds_donation/forms/remote_form.html
@@ -4385,10 +4587,38 @@ msgstr "Banner-Bild"
 msgid "by"
 msgstr "von"
 
+#: fragdenstaat_de/fds_donation/models.py
+msgid "campaign donation"
+msgstr "Aktionsspende"
+
+#: fragdenstaat_de/fds_donation/models.py
+msgid "campaign donations"
+msgstr "Aktionsspenden"
+
+#: fragdenstaat_de/fds_donation/urls.py
+msgctxt "url pattern"
+msgid "campaign/"
+msgstr "aktion/"
+
 #: fragdenstaat_de/theme/urls.py
 msgctxt "url part"
 msgid "campaign/"
 msgstr "kampagne/"
+
+#: fragdenstaat_de/fds_donation/urls.py
+msgctxt "url pattern"
+msgid "campaign/<slug:slug>/"
+msgstr "aktion/<slug:slug>/"
+
+#: fragdenstaat_de/fds_donation/urls.py
+msgctxt "url pattern"
+msgid "campaign/create/"
+msgstr "aktion/erstellen/"
+
+#: fragdenstaat_de/fds_donation/urls.py
+msgctxt "url pattern"
+msgid "campaign/edit/<slug:slug>/"
+msgstr "aktion/bearbeiten/<slug:slug>/"
 
 #: fragdenstaat_de/fds_donation/models.py
 #, python-brace-format
@@ -4478,6 +4708,22 @@ msgstr "Spendenbetrag"
 #: fragdenstaat_de/fds_donation/admin.py
 msgid "donation amount received"
 msgstr "erhaltener Spendenbetrag"
+
+#: fragdenstaat_de/fds_donation/models.py
+msgid "donation campaign"
+msgstr "Spendenaktion"
+
+#: fragdenstaat_de/fds_donation/models.py
+msgid "donation campaign theme"
+msgstr "Spendenaktion-Design"
+
+#: fragdenstaat_de/fds_donation/models.py
+msgid "donation campaign themes"
+msgstr "Spendenaktion-Designs"
+
+#: fragdenstaat_de/fds_donation/models.py
+msgid "donation campaigns"
+msgstr "Spendenaktionen"
 
 #: fragdenstaat_de/fds_donation/models.py
 msgid "donation gift"
@@ -5091,39 +5337,61 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ "    "
 #~ msgstr "\n"
 
+#, python-format
+#~| msgid ""
+#~| "\n"
+#~| "                                Previous article:\n"
+#~| "                            "
+#~| msgid_plural ""
+#~| "\n"
+#~| "                                Previous articles:\n"
+#~| "                            "
 #~ msgid ""
 #~ "\n"
-#~ "                                    Similar article:\n"
+#~ "                                %(amount)s by %(name)s\n"
 #~ "                                "
-#~ msgid_plural ""
+#~ msgstr ""
 #~ "\n"
-#~ "                                    Similar articles:\n"
-#~ "                                "
-#~ msgstr[0] ""
-#~ "\n"
-#~ "                                    Ähnlicher Artikel:\n"
-#~ "                                "
-#~ msgstr[1] ""
-#~ "\n"
-#~ "                                    Ähnliche Artikel:\n"
+#~ "                                %(amount)s von %(name)s\n"
 #~ "                                "
 
+#, python-format
+#~| msgid ""
+#~| "\n"
+#~| "                                    Similar article:\n"
+#~| "                                "
+#~| msgid_plural ""
+#~| "\n"
+#~| "                                    Similar articles:\n"
+#~| "                                "
 #~ msgid ""
 #~ "\n"
-#~ "                                Previous article:\n"
-#~ "                            "
-#~ msgid_plural ""
+#~ "                                Your campaign has reached its end date.\n"
+#~ "                                It ended after %(date)s.\n"
+#~ "                                "
+#~ msgstr ""
 #~ "\n"
-#~ "                                Previous articles:\n"
-#~ "                            "
-#~ msgstr[0] ""
+#~ "                                Deine Spendenaktion hat ihr End-Datum erreicht.\n"
+#~ "                                Sie endete nach dem %(date)s.\n"
+#~ "                                "
+
+#, python-format
+#~| msgid ""
+#~| "\n"
+#~| "                                    Similar article:\n"
+#~| "                                "
+#~| msgid_plural ""
+#~| "\n"
+#~| "                                    Similar articles:\n"
+#~| "                                "
+#~ msgid ""
 #~ "\n"
-#~ "                                Vorheriger Artikel:\n"
-#~ "                            "
-#~ msgstr[1] ""
+#~ "                                Your campaign will end after %(date)s.\n"
+#~ "                                "
+#~ msgstr ""
 #~ "\n"
-#~ "                                Vorherige Artikel:\n"
-#~ "                            "
+#~ "                                Deine Spendenaktion wird nach dem %(date)s enden.\n"
+#~ "                                "
 
 #~ msgid ""
 #~ "\n"
@@ -5427,9 +5695,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "<< Email removed >>"
 #~ msgstr "<< E-Mail entfernt >>"
 
-#~ msgid "<< Greeting >>"
-#~ msgstr "<< Anrede >>"
-
 #~ msgid "<< Name Hidden >>"
 #~ msgstr "Anonymer Nutzer"
 
@@ -5716,9 +5981,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "Comma separated and quoted"
 #~ msgstr "Komma-separiert und ggf. in \"\""
-
-#~ msgid "Comment by %(name)s:"
-#~ msgstr "Kommentar von %(name)s:"
 
 #~ msgid "Complaint about request \"%(title)s\""
 #~ msgstr "Vermittlung bei Anfrage \"%(title)s\""
@@ -8019,9 +8281,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "Try a Google Search for your topic"
 #~ msgstr "Probieren Sie eine Google Suche nach diesem Thema"
 
-#~ msgid "Try something like:"
-#~ msgstr "Versuchen Sie zum Beispiel:"
-
 #~ msgid "Try the following:"
 #~ msgstr "Versuchen Sie:"
 
@@ -8459,20 +8718,11 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgstr[0] "Sie folgen einer Anfrage, aber es gibt nichts Neues."
 #~ msgstr[1] "Sie folgen %(counter)s Anfragen, aber es gibt nichts Neues."
 
-#~ msgid "Your campaigns"
-#~ msgstr "Ihre Aktionen"
-
 #~ msgid "Your document was attached to the message."
 #~ msgstr "Ihr Dokument wurde an die Antwort angehängt."
 
-#~ msgid "Your donations"
-#~ msgstr "Deine Spenden"
-
 #~ msgid "Your email address is now confirmed and you are logged in. You should change your password now by filling out the form below."
 #~ msgstr "Ihre E-Mailadresse ist jetzt bestätigt und Sie sind eingeloggt. Sie sollten jetzt Ihr Passwort ändern, indem Sie das markierte Formular ausfüllen."
-
-#~ msgid "Your first name"
-#~ msgstr "Ihr Vorname"
 
 #~ msgid "Your followed requests"
 #~ msgstr "Anfragen, denen Sie folgen"
@@ -8618,9 +8868,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgctxt "url"
 #~ msgid "category"
 #~ msgstr "kategorie"
-
-#~ msgid "change"
-#~ msgstr "ändern"
 
 #~ msgid "checked"
 #~ msgstr "gesehen"
