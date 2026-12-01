@@ -136,8 +136,8 @@ link_frontend_repos() {
 upgrade_frontend_repos() {
   pushd "$MAIN"
   pnpm update "${FRONTEND[@]}"
-  link_frontend_repos
   popd
+  link_frontend_repos
 }
 
 messages() {
