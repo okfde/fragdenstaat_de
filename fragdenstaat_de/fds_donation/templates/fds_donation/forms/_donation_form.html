@@ -20,6 +20,7 @@
     {{ form.form_url }}
     {{ form.query_params }}
     <fieldset>
+        {% if form.settings.title is not None %}
         <legend class="bg-primary text-white px-2 py-0 fw-bold float-none">
             {% if form.settings.title %}
                 {{ form.settings.title }}
@@ -27,6 +28,7 @@
                 {% trans "Your donation frees information" %}
             {% endif %}
         </legend>
+        {% endif %}
         {% if form.settings.prefilled_amount %}
             <p class="mt-1 mb-3">
                 <span class="fs-4">
