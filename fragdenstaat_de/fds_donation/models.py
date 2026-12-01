@@ -8,6 +8,7 @@ from urllib.parse import urlencode
 
 from django.conf import settings
 from django.core.exceptions import ValidationError
+from django.core.files.storage import FileSystemStorage
 from django.db import connection, models
 from django.db.models import Exists, OuterRef
 from django.db.models.functions import RowNumber, Trunc
@@ -23,6 +24,7 @@ from cms.models.pluginmodel import CMSPlugin
 from dateutil.relativedelta import relativedelta
 from django_countries.fields import CountryField
 from djangocms_frontend.fields import AttributesField
+from filer.fields.image import FilerImageField
 from flowcontrol.models import ActionBase
 from froide_payment.models import (
     CHECKOUT_PAYMENT_CHOICES_DICT,
@@ -869,6 +871,12 @@ class Donation(models.Model):
                 return self.payment.transaction_id
         return self.identifier
 
+    @property
+    def formatted_amount(self):
+        from .utils import format_amount_with_currency
+
+        return format_amount_with_currency(self.amount)
+
     @cached_property
     def payment_method_details(self) -> Any | None:
         if self.payment and self.payment.extra_data:
@@ -1450,3 +1458,92 @@ def annotate_donations_with_receiving(
             output_field=models.BooleanField(),
         )
     )
+
+
+class DonationCampaignTheme(models.Model):
+    name = models.CharField(max_length=255)
+    background_image = FilerImageField(null=True, blank=True, on_delete=models.SET_NULL)
+    css_vars = models.JSONField(default=dict, blank=True)
+    public = models.BooleanField(default=False)
+
+    class Meta:
+        verbose_name = _("donation campaign theme")
+        verbose_name_plural = _("donation campaign themes")
+
+    def __str__(self):
+        return self.name
+
+    def render_css_vars(self):
+        css = ""
+        for key, value in self.css_vars.items():
+            css += f"--{key}: {value};\n"
+        return css
+
+
+def campaign_image(instance=None, filename=None):
+    return f"donationcampaigns/{instance.slug}.jpg"
+
+
+class DonationCampaign(models.Model):
+    title = models.CharField(max_length=255)
+    slug = models.SlugField(unique=True)
+    description = models.TextField(blank=True)
+    created = models.DateTimeField(default=timezone.now)
+    campaign_type = models.CharField(max_length=20, choices=[("", _("Default"))])
+    image = models.ImageField(
+        upload_to=campaign_image,
+        blank=True,
+        null=True,
+        storage=FileSystemStorage(allow_overwrite=True),
+    )
+    theme = models.ForeignKey(
+        DonationCampaignTheme, on_delete=models.SET_NULL, null=True, blank=True
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True
+    )
+    donor = models.ForeignKey(Donor, on_delete=models.SET_NULL, null=True, blank=True)
+    public = models.BooleanField(default=False)
+    start_date = models.DateTimeField(null=True, blank=True)
+    end_date = models.DateTimeField(null=True, blank=True)
+    goal_amount = models.DecimalField(
+        max_digits=12,
+        decimal_places=settings.DEFAULT_DECIMAL_PLACES,
+        null=True,
+        blank=True,
+    )
+    purpose = models.CharField(max_length=255, blank=True)
+    amount_presets = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        verbose_name = _("donation campaign")
+        verbose_name_plural = _("donation campaigns")
+        ordering = ("-created",)
+
+    def __str__(self):
+        return self.title
+
+    def get_absolute_url(self):
+        return reverse("fds_donation:campaign", kwargs={"slug": self.slug})
+
+    def get_url(self):
+        return settings.SITE_URL + self.get_absolute_url()
+
+
+class CampaignDonation(models.Model):
+    campaign = models.ForeignKey(
+        DonationCampaign, on_delete=models.CASCADE, related_name="donations"
+    )
+    donation = models.ForeignKey(
+        Donation, on_delete=models.CASCADE, related_name="campaigns"
+    )
+
+    comment_name = models.CharField(max_length=255, blank=True)
+    comment_text = models.TextField(blank=True)
+
+    class Meta:
+        verbose_name = _("campaign donation")
+        verbose_name_plural = _("campaign donations")
+
+    def __str__(self):
+        return f"{self.donation} - {self.campaign}"

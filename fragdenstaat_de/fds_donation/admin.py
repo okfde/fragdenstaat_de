@@ -68,9 +68,12 @@ from .admin_utils import (
 from .export import JZWBExportForm
 from .models import (
     DONATION_PROJECTS,
+    CampaignDonation,
     DefaultDonation,
     DeferredDonation,
     Donation,
+    DonationCampaign,
+    DonationCampaignTheme,
     DonationFormCMSPlugin,
     DonationFormViewCount,
     DonationGift,
@@ -1729,3 +1732,33 @@ class DonorEventAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         return super().get_queryset(request).select_related("donor")
+
+
+@admin.register(DonationCampaignTheme)
+class DonationCampaignThemeAdmin(admin.ModelAdmin):
+    pass
+
+
+class CampaignDonationInlineAdmin(admin.TabularInline):
+    model = CampaignDonation
+    raw_id_fields = ("campaign", "donation")
+
+
+@admin.register(DonationCampaign)
+class DonationCampaignAdmin(admin.ModelAdmin):
+    inlines = [CampaignDonationInlineAdmin]
+    list_display = (
+        "title",
+        "user",
+        "donor",
+        "start_date",
+        "end_date",
+        "public",
+    )
+    list_filter = (
+        "public",
+        make_daterangefilter("start_date", _("Start date")),
+        make_daterangefilter("end_date", _("End date")),
+    )
+    search_fields = ("title", "user__email", "donor__email")
+    raw_id_fields = ("user", "donor")

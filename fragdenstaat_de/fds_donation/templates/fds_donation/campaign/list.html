@@ -1,0 +1,33 @@
+{% extends "fds_donation/campaign/base.html" %}
+{% load i18n %}
+{% load form_helper %}
+{% block title %}
+    {% translate "Your donation campaigns" %}
+{% endblock %}
+{% block app_body %}
+    <h1 class="text-center">{% translate "Donation campaigns" %}</h1>
+    {% if campaigns %}
+        <h2>{% translate "Your donation campaigns" %}</h2>
+        <ul>
+            {% for campaign in campaigns %}
+                <li>
+                    <a href="{{ campaign.get_absolute_url }}">
+                        {{ campaign.created | date:"SHORT_DATETIME_FORMAT" }}:
+                        {{ campaign.title }}
+                    </a>
+                    -
+                    <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}">{% translate "Edit" %}</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+    <hr />
+    <h2>{% translate "Start a new donation campaign!" %}</h2>
+    <form action="{% url 'fds_donation:campaign-create' %}" method="POST">
+        {% csrf_token %}
+        {% render_form form %}
+        <p>
+            <button type="submit" class="btn btn-primary">{% translate "Create a donation campaign" %}</button>
+        </p>
+    </form>
+{% endblock %}

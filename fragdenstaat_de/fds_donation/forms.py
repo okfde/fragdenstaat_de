@@ -7,6 +7,7 @@ from django import forms
 from django.conf import settings
 from django.contrib.admin.widgets import ForeignKeyRawIdWidget
 from django.core.validators import MinValueValidator
+from django.db.models import Q
 from django.utils import timezone
 from django.utils.html import format_html
 from django.utils.text import format_lazy
@@ -23,6 +24,7 @@ from froide.helper.widgets import (
     BootstrapCheckboxInput,
     BootstrapRadioSelect,
     BootstrapSelect,
+    ImageFileInput,
     InlineBootstrapRadioSelect,
 )
 
@@ -43,6 +45,8 @@ from .models import (
     SALUTATION_CHOICES,
     CancelReason,
     Donation,
+    DonationCampaign,
+    DonationCampaignTheme,
     DonationGift,
     DonationGiftOrder,
     Donor,
@@ -1090,3 +1094,149 @@ class RecurrenceUpgradeForm(forms.Form):
         if result:
             self.recurrence.update_from_subscription(last_upgrade=timezone.now())
         return result
+
+
+class NewDonationCampaignForm(forms.ModelForm):
+    title = forms.CharField(
+        label=_("Title"),
+        required=True,
+        widget=forms.TextInput(
+            attrs={
+                "placeholder": _("Title"),
+                "class": "form-control",
+            }
+        ),
+    )
+
+    class Meta:
+        model = DonationCampaign
+        fields = [
+            "title",
+        ]
+
+
+class DonationCampaignForm(NewDonationCampaignForm):
+    description = forms.CharField(
+        label=_("Description"),
+        required=False,
+        widget=forms.Textarea(attrs={"class": "form-control", "rows": 5}),
+        help_text=_("This will be shown to the donors."),
+    )
+
+    image = forms.ImageField(
+        label=_("Image"),
+        required=False,
+        widget=ImageFileInput(attrs={"accept": "image/jpg, image/jpeg"}),
+        help_text=_("You can add a JPG image to your campaign page."),
+    )
+    theme = forms.ModelChoiceField(
+        label=_("Theme"),
+        required=False,
+        queryset=None,
+        widget=BootstrapSelect,
+    )
+    amount_presets = forms.RegexField(
+        label=_("Donation amount presets"),
+        help_text=_(
+            "Comma separated list of donation amounts that will be shown as buttons on the campaign page."
+        ),
+        widget=forms.TextInput(
+            attrs={"class": "form-control", "placeholder": _("E.g. 5,10,20,50")}
+        ),
+        regex=r"(\d+(?:\s*,\s*\d+)*|)",
+        required=False,
+    )
+    goal_amount = forms.DecimalField(
+        localize=True,
+        required=False,
+        initial=None,
+        min_value=MIN_AMOUNT,
+        max_digits=19,
+        decimal_places=2,
+        label=_("Donation goal"),
+        widget=AmountInput(
+            attrs={
+                "title": _("Amount in Euro"),
+                "class": "text-end",
+            },
+            presets=[],
+            min_value=MIN_AMOUNT,
+        ),
+        help_text=_("Optionally set a donation goal that you want to reach."),
+    )
+    # TODO: fix date input fields, currently not nice widgets
+    # start_date = forms.DateTimeField(
+    #     label=_("Start date and time"),
+    #     required=False,
+    #     widget=forms.DateTimeInput(attrs={"class": "form-control"}),
+    #     help_text=_("Optional, campaign page will not be available before this date."),
+    # )
+    # end_date = forms.DateTimeField(
+    #     label=_("End date"),
+    #     required=False,
+    #     widget=forms.DateTimeInput(attrs={"class": "form-control"}),
+    #     # widget=forms.DateTimeInput(attrs={"class": "form-control"}),
+    #     help_text=_("Optional, campaign page will not be available after this date."),
+    # )
+    purpose = forms.ChoiceField(
+        required=False,
+        choices=settings.DONATION_DEFAULT_PURPOSES,
+        widget=BootstrapSelect,
+    )
+
+    public = forms.BooleanField(
+        label=_("Everything is ready"),
+        required=False,
+        widget=BootstrapCheckboxInput,
+        help_text=_("Leave unchecked to keep this a draft."),
+    )
+
+    class Meta:
+        model = DonationCampaign
+        fields = [
+            "title",
+            "description",
+            "image",
+            "theme",
+            "purpose",
+            "amount_presets",
+            "goal_amount",
+            # "start_date",
+            # "end_date",
+            "public",
+        ]
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        theme_qs = DonationCampaignTheme.objects.filter(public=True)
+        if self.instance.pk:
+            if self.instance.theme and not self.instance.theme.public:
+                theme_qs = DonationCampaignTheme.objects.filter(
+                    Q(public=True) | Q(pk=self.instance.theme.pk)
+                )
+
+        self.fields["theme"].queryset = theme_qs
+
+    def clean(self):
+        start_date = self.cleaned_data.get("start_date")
+        if start_date and self.cleaned_data.get("end_date"):
+            if start_date > self.cleaned_data["end_date"]:
+                raise forms.ValidationError(_("Start date cannot be after end date."))
+        return start_date
+
+
+class CampaignDonationForm(DonationForm):
+    comment_name = forms.CharField(
+        label=_("Displayed name"),
+        required=False,
+        widget=forms.TextInput(
+            attrs={"placeholder": _("E.g. your first name"), "class": "form-control"}
+        ),
+        help_text=_("Optional."),
+    )
+    comment_text = forms.CharField(
+        label=_("Greeting"),
+        required=False,
+        widget=forms.Textarea(attrs={"class": "form-control", "rows": 3}),
+        help_text=_("Say something nice!"),
+    )

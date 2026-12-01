@@ -1,0 +1,16 @@
+{% extends "fds_donation/campaign/base.html" %}
+{% load i18n %}
+{% load form_helper %}
+{% block title %}{{ campaign.title }}{% endblock %}
+{% block app_body %}
+    <h1>{% translate "Edit your donation campaign" %}</h1>
+    <form action="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
+          method="POST"
+          enctype="multipart/form-data">
+        {% csrf_token %}
+        {% render_form form %}
+        <p>
+            <button type="submit" class="btn btn-primary">{% translate "Save changes" %}</button>
+        </p>
+    </form>
+{% endblock %}

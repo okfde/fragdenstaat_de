@@ -1,0 +1,11 @@
+{% load i18n %}
+{% load form_helper %}
+<fieldset class="mt-3">
+    <legend class="bg-primary text-white px-2 py-0 fw-bold float-none">{% trans "Add a greeting if you like" %}</legend>
+    <div class="row">
+        <div class="col-12">{% render_field form.comment_name stacked=True %}</div>
+    </div>
+    <div class="row">
+        <div class="col-12">{% render_field form.comment_text stacked=True %}</div>
+    </div>
+</fieldset>

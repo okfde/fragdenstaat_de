@@ -1,17 +1,32 @@
+import base64
+from decimal import Decimal
+from functools import reduce
+from io import BytesIO
+
 from django.conf import settings
 from django.contrib import messages
+from django.db.models import Q
+from django.db.models.aggregates import Sum
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.crypto import get_random_string
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
 from django.views.generic import DetailView, TemplateView, UpdateView
 from django.views.generic.edit import FormView
 
+import qrcode
 from froide_payment import RedirectNeeded
+from slugify import slugify
 
+from froide.helper.auth import (
+    get_read_queryset,
+    get_write_queryset,
+    has_authenticated_access,
+)
 from froide.helper.breadcrumbs import Breadcrumbs, BreadcrumbView
 from froide.helper.utils import (
     get_redirect,
@@ -25,15 +40,26 @@ from fragdenstaat_de.fds_donation.utils import validate_donor_token
 from .auth import get_donor_from_request, login_donor, logout_donor
 from .form_settings import DonationFormFactory, DonationSettingsForm
 from .forms import (
+    CampaignDonationForm,
+    DonationCampaignForm,
     DonationGiftForm,
     DonorDetailsForm,
     DonorEmailForm,
     DonorEmailLinkForm,
+    NewDonationCampaignForm,
     QuickDonationForm,
     RecurrenceUpgradeForm,
     SimpleDonationForm,
 )
-from .models import DonationFormViewCount, Donor, DonorEvent
+from .models import (
+    CampaignDonation,
+    Donation,
+    DonationCampaign,
+    DonationFormViewCount,
+    Donor,
+    DonorEvent,
+    annotate_donations_with_receiving,
+)
 from .utils import (
     merge_donor_with_same_confirmed_emails,
     validate_email_change_token,
@@ -601,3 +627,193 @@ def donor_logout(request):
     if request.method == "POST":
         logout_donor(request)
     return redirect("/")
+
+
+def get_user_and_donor(request):
+    user = None
+    donor = get_donor_from_request(request)
+    if request.user.is_authenticated:
+        user = request.user
+    return user, donor
+
+
+def no_user_or_donor_for_campaign(request):
+    messages.add_message(
+        request,
+        messages.INFO,
+        _("You need to be logged in as a donor or user to create a donation campaign."),
+    )
+    return redirect("fds_donation:donor-send-login-link")
+
+
+def donation_campaigns(request):
+    form = NewDonationCampaignForm()
+    user, donor = get_user_and_donor(request)
+    if not user and not donor:
+        return no_user_or_donor_for_campaign(request)
+    qs = []
+    if user:
+        qs.append(Q(user=user))
+    if donor:
+        qs.append(Q(donor=donor))
+    campaigns = DonationCampaign.objects.filter(reduce(lambda x, y: x | y, qs))
+    return render(
+        request,
+        "fds_donation/campaign/list.html",
+        {"campaigns": campaigns, "form": form},
+    )
+
+
+@require_POST
+def create_donation_campaign(request):
+    user, donor = get_user_and_donor(request)
+    if not user and not donor:
+        return no_user_or_donor_for_campaign(request)
+
+    form = NewDonationCampaignForm(request.POST)
+    if form.is_valid():
+        campaign = form.save(commit=False)
+        campaign.user = user
+        campaign.donor = donor
+        token = get_random_string(
+            10, allowed_chars="abcdefghijklmnopqrstuvwxyz0123456789"
+        )
+        campaign.slug = "{}-{}".format(slugify(campaign.title[:200]), token)
+        campaign.save()
+        return redirect(campaign)
+    return redirect("fds_donation:campaigns")
+
+
+def edit_donation_campaign(request, slug):
+    user, donor = get_user_and_donor(request)
+    if not user and not donor:
+        return no_user_or_donor_for_campaign(request)
+
+    qs = get_write_queryset(DonationCampaign.objects.all(), request)
+    if donor:
+        qs.union(DonationCampaign.objects.filter(donor=donor))
+    campaign = get_object_or_404(qs, slug=slug)
+    if request.method == "POST":
+        form = DonationCampaignForm(
+            instance=campaign,
+            data=request.POST,
+            files=request.FILES,
+        )
+        if form.is_valid():
+            form.save()
+            return redirect(campaign)
+    else:
+        form = DonationCampaignForm(instance=campaign)
+    return render(
+        request,
+        "fds_donation/campaign/edit.html",
+        {
+            "campaign": campaign,
+            "form": form,
+        },
+    )
+
+
+def get_campaign_donation_form(request, campaign):
+    if campaign.amount_presets:
+        amount_presets = [int(x.strip()) for x in campaign.amount_presets.split(",")]
+    else:
+        amount_presets = DonationFormFactory.default["amount_presets"]
+
+    form_factory = DonationFormFactory(
+        interval="once",
+        collapsed=True,
+        title=None,
+        amount_presets=amount_presets,
+        hide_account=True,
+        reference=request.GET.get("pk_campaign", ""),
+        keyword=request.GET.get("pk_keyword", ""),
+        next_url=campaign.get_url() + "#donations",
+        next_label=campaign.title,
+    )
+    kwargs = {}
+    if request.method == "POST":
+        kwargs["data"] = request.POST
+    form = form_factory.make_form(
+        user=request.user,
+        request=request,
+        action=reverse("fds_donation:campaign", kwargs={"slug": campaign.slug}),
+        form_class=CampaignDonationForm,
+        **kwargs,
+    )
+    form.extra_include = "fds_donation/campaign/_extra_fields.html"
+    return form
+
+
+def show_donation_campaign(request, slug):
+    qs = get_read_queryset(
+        DonationCampaign.objects.all(), request, public_field="public"
+    ).select_related("user", "donor", "theme")
+    campaign = get_object_or_404(qs, slug=slug)
+    now = timezone.now()
+    donor = get_donor_from_request(request)
+    can_edit = has_authenticated_access(campaign, request)
+    can_edit = (donor and campaign.donor == donor) or can_edit
+    not_started = campaign.start_date and campaign.start_date > now
+    has_ended = campaign.end_date and campaign.end_date < now
+
+    if not can_edit:
+        if not_started:
+            messages.add_message(
+                request, messages.INFO, _("Donation campaign has not started yet.")
+            )
+            return redirect("/")
+        if has_ended:
+            messages.add_message(
+                request, messages.INFO, _("Donation campaign has ended.")
+            )
+            return redirect("/")
+    form = get_campaign_donation_form(request, campaign)
+    if request.method == "POST":
+        if form.is_valid():
+            order, donation = form.save()
+            CampaignDonation.objects.create(
+                campaign=campaign,
+                donation=donation,
+                comment_name=form.cleaned_data["comment_name"],
+                comment_text=form.cleaned_data["comment_text"],
+            )
+            method = form.cleaned_data["payment_method"]
+            return redirect(order.get_absolute_payment_url(method))
+
+    qrcode_data_uri = None
+    if can_edit:
+        img = qrcode.make(campaign.get_url(), border=2)
+        img_bytes = BytesIO()
+        img.save(img_bytes, format="PNG")
+        qrcode_base64 = base64.b64encode(img_bytes.getvalue()).decode("utf-8")
+        qrcode_data_uri = f"data:image/png;base64,{qrcode_base64}"
+
+    campaign_donations = campaign.donations.filter(donation__completed=True)
+
+    receiving_donations = annotate_donations_with_receiving(
+        Donation.objects.filter(campaigns__in=campaign_donations)
+    )
+    stats = receiving_donations.filter(receiving=True).aggregate(
+        total_amount=Sum("amount")
+    )
+    total_amount = stats["total_amount"] or Decimal(0.0)
+    goal_percentage = ""
+    if campaign.goal_amount and total_amount > 0:
+        goal_percentage = min(int(total_amount / campaign.goal_amount * 100), 100)
+
+    return render(
+        request,
+        "fds_donation/campaign/show.html",
+        {
+            "campaign": campaign,
+            "donations": campaign_donations,
+            "not_started": not_started,
+            "has_ended": has_ended,
+            "can_edit": can_edit,
+            "form": form,
+            "total_amount": total_amount,
+            "goal_percentage": goal_percentage,
+            "qrcode_data_uri": qrcode_data_uri,
+        },
+    )

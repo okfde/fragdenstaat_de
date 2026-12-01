@@ -11,12 +11,16 @@ from .views import (
     DonorChangeView,
     DonorDonationActionView,
     DonorView,
+    create_donation_campaign,
+    donation_campaigns,
     donor_confirm_email,
     donor_login,
     donor_logout,
+    edit_donation_campaign,
     get_legacy_redirect,
     make_order,
     send_donor_login_link,
+    show_donation_campaign,
     upgrade_recurrence,
 )
 
@@ -115,5 +119,25 @@ urlpatterns = [
         ),
         get_legacy_redirect("fds_donation:donor-donate"),
         name="donor-legacy-donate",
+    ),
+    path(
+        pgettext_lazy("url pattern", "campaign/"),
+        donation_campaigns,
+        name="campaigns",
+    ),
+    path(
+        pgettext_lazy("url pattern", "campaign/create/"),
+        create_donation_campaign,
+        name="campaign-create",
+    ),
+    path(
+        pgettext_lazy("url pattern", "campaign/edit/<slug:slug>/"),
+        edit_donation_campaign,
+        name="campaign-edit",
+    ),
+    path(
+        pgettext_lazy("url pattern", "campaign/<slug:slug>/"),
+        show_donation_campaign,
+        name="campaign",
     ),
 ]
