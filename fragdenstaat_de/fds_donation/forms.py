@@ -1218,6 +1218,23 @@ class DonationCampaignForm(NewDonationCampaignForm):
 
         self.fields["theme"].queryset = theme_qs
 
+    def clean_amount_presets(self):
+        data = self.cleaned_data["amount_presets"]
+        if data:
+            try:
+                presets = [int(x.strip()) for x in data.split(",")]
+            except ValueError as err:
+                raise forms.ValidationError(
+                    _("Please enter a comma separated list of numbers.")
+                ) from err
+            if any(x < MIN_AMOUNT for x in presets):
+                raise forms.ValidationError(
+                    _(
+                        "All donation amount suggestions must be at least {min_amount}."
+                    ).format(min_amount=format_amount_with_currency(MIN_AMOUNT))
+                )
+        return data
+
     def clean(self):
         start_date = self.cleaned_data.get("start_date")
         if start_date and self.cleaned_data.get("end_date"):
