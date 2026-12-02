@@ -370,11 +370,10 @@ class FragDenStaatBase(German, Base):
         "toolbar": "CMS",
         "toolbar_CMS": [
             ["Undo", "Redo"],
-            ["CMSPlugins", "-"],
+            ["CMSPlugins"],
             ["Format", "Styles"],
-            ["TextColor", "BGColor", "-", "PasteText", "PasteFromWord"],
-            # ['Scayt'],
-            ["Maximize", ""],
+            ["PasteText", "PasteFromWord"],
+            ["Maximize"],
             "/",
             [
                 "Bold",
