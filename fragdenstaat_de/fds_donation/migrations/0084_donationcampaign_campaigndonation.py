@@ -23,7 +23,7 @@ class Migration(migrations.Migration):
                 ('slug', models.SlugField(unique=True)),
                 ('description', models.TextField(blank=True)),
                 ('created', models.DateTimeField(default=django.utils.timezone.now)),
-                ('campaign_type', models.CharField(choices=[('', 'Default')], max_length=20)),
+                ('campaign_type', models.CharField(blank=True, choices=[('', 'Default')], max_length=20)),
                 ('image', models.ImageField(blank=True, null=True, upload_to=fragdenstaat_de.fds_donation.models.campaign_image)),
                 ('public', models.BooleanField(default=False)),
                 ('start_date', models.DateTimeField(blank=True, null=True)),

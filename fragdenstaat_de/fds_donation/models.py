@@ -1487,7 +1487,9 @@ class DonationCampaign(models.Model):
     slug = models.SlugField(unique=True)
     description = models.TextField(blank=True)
     created = models.DateTimeField(default=timezone.now)
-    campaign_type = models.CharField(max_length=20, choices=[("", _("Default"))])
+    campaign_type = models.CharField(
+        max_length=20, choices=[("", _("Default"))], blank=True
+    )
     image = models.ImageField(
         upload_to=campaign_image,
         blank=True,
