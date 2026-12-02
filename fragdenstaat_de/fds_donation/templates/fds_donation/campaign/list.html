@@ -20,14 +20,22 @@
                 </li>
             {% endfor %}
         </ul>
+        <hr />
     {% endif %}
-    <hr />
-    <h2>{% translate "Start a new donation campaign!" %}</h2>
-    <form action="{% url 'fds_donation:campaign-create' %}" method="POST">
-        {% csrf_token %}
-        {% render_form form %}
-        <p>
-            <button type="submit" class="btn btn-primary">{% translate "Create a donation campaign" %}</button>
-        </p>
-    </form>
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card my-3">
+                <div class="card-header">{% translate "Start a new donation campaign!" %}</div>
+                <div class="card-body">
+                    <form action="{% url 'fds_donation:campaign-create' %}" method="POST">
+                        {% csrf_token %}
+                        {% render_form form %}
+                        <p class="text-end">
+                            <button type="submit" class="btn btn-primary">{% translate "Continue" %}</button>
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

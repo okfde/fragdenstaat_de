@@ -709,6 +709,7 @@ msgstr "Kontext"
 msgid "Context vars:"
 msgstr "Context-Variablen:"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
 #: fragdenstaat_de/fds_donation/templates/fds_donation/forms/_donation_form.html
 #: fragdenstaat_de/fds_donation/templates/fds_donation/forms/remote_form.html
 msgid "Continue"
@@ -767,10 +768,6 @@ msgstr "Land"
 #: fragdenstaat_de/fds_mailing/templates/admin/fds_mailing/mailing/change_list.html
 msgid "Create Mailing from CSV"
 msgstr "Mailing aus CSV erstellen"
-
-#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/list.html
-msgid "Create a donation campaign"
-msgstr "Starte eine Spendenaktion"
 
 #: fragdenstaat_de/templates/account/login.html
 msgid "Create a new account to create FOI requests or manage your donations!"
@@ -6052,6 +6049,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "Count"
 #~ msgstr "Anzahl"
+
+#~ msgid "Create a donation campaign"
+#~ msgstr "Starte eine Spendenaktion"
 
 #~ msgid "Create a new public body on the fly."
 #~ msgstr "Tragen Sie jetzt eine neue Behörde ein."
