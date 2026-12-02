@@ -1529,6 +1529,13 @@ class DonationCampaign(models.Model):
     def get_url(self):
         return settings.SITE_URL + self.get_absolute_url()
 
+    def get_creator_name(self):
+        if self.user:
+            return self.user.first_name
+        if self.donor:
+            return self.donor.first_name
+        return _("Anonymous")
+
 
 class CampaignDonation(models.Model):
     campaign = models.ForeignKey(

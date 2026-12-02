@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-12-01 17:27+0000\n"
+"PO-Revision-Date: 2026-12-02 09:54+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -292,6 +292,7 @@ msgstr "Vorgänger"
 msgid "Animation when closing banner"
 msgstr "Schließanimation"
 
+#: fragdenstaat_de/fds_donation/models.py
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
 msgid "Anonymous"
 msgstr "Anonym"
@@ -738,8 +739,8 @@ msgid "Cookies"
 msgstr "Cookies"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
-msgid "Copy link to clipboard"
-msgstr "Link in Zwischenablage kopieren"
+msgid "Copy link to your campaign"
+msgstr "Link zu deiner Spendenaktion kopieren"
 
 #: fragdenstaat_de/fds_blog/templates/fds_blog/includes/share_article.html
 msgid "Copy short link"
@@ -1066,6 +1067,11 @@ msgstr "Spendenbetrag:"
 #: fragdenstaat_de/fds_blog/models.py
 msgid "Donation banner"
 msgstr "Spenden-Banner"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+#, python-format
+msgid "Donation campaign by %(name)s"
+msgstr "Spendenaktion von %(name)s"
 
 #: fragdenstaat_de/fds_donation/views.py
 msgid "Donation campaign has ended."
@@ -2939,6 +2945,10 @@ msgstr "Primär-Link"
 #: fragdenstaat_de/theme/colors.py
 msgid "Primary Subtle"
 msgstr "Primär Subtil"
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Promote your campaign by sharing the following link or the QR code."
+msgstr "Bewirb deine Spendenaktion, indem du den folgenden Link oder QR-Code verteilst."
 
 #: fragdenstaat_de/templates/foirequest/body/body.html
 #: fragdenstaat_de/templates/foirequest/header/tabs.html

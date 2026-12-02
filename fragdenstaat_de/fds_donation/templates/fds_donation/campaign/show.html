@@ -27,14 +27,32 @@
             {% include "fds_cms/includes/picture.html" with picture=campaign.theme.background_image columns="col-12" classes="hero-image-img" %}
             <header class="d-flex text-white justify-content-center align-items-center text-center container"
                     style="text-shadow: 0 0 6px rgba(0,0,0,0.8)">
-                <h1 class="display-2 fw-bold">{{ campaign.title }}</h1>
+                <div>
+                    <h1 class="display-2 fw-bold">{{ campaign.title }}</h1>
+                    {% with name=campaign.get_creator_name %}
+                        <p class="text-center">
+                            {% blocktrans trimmed with name=name %}
+                                Donation campaign by {{ name }}
+                            {% endblocktrans %}
+                        </p>
+                    {% endwith %}
+                </div>
             </header>
         </div>
     {% endif %}
     <div class="container{% if campaign.theme.background_image %} mt-n5 mb-3{% else %} my-3{% endif %}">
         <div class="row justify-content-center">
             <div class="col-md-10">
-                {% if not campaign.theme.background_image %}<h1 class="text-center">{{ campaign.title }}</h1>{% endif %}
+                {% if not campaign.theme.background_image %}
+                    <h1 class="text-center">{{ campaign.title }}</h1>
+                    {% with name=campaign.get_creator_name %}
+                        <p class="text-secondary text-center">
+                            {% blocktrans trimmed with name=name %}
+                                Donation campaign by {{ name }}
+                            {% endblocktrans %}
+                        </p>
+                    {% endwith %}
+                {% endif %}
                 {% if campaign.image %}
                     <div class="row justify-content-center">
                         <div class="col-lg-6 col-sm-8">
@@ -43,11 +61,11 @@
                     </div>
                 {% endif %}
                 {% if can_edit %}
-                    <div class="card my-3">
-                        <div class="card-header">{% translate "Donation campaign status" %}</div>
-                        <div class="card-body">
-                            <div class="row">
-                                <div class="col-lg-6">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card my-3">
+                                <div class="card-header">{% translate "Donation campaign status" %}</div>
+                                <div class="card-body">
                                     {% if is_live %}
                                         <h3>{% translate "Your campaign is live!" %}</h3>
                                         {% if campaign.end_date %}
@@ -77,18 +95,22 @@
                                     {% endif %}
                                     <p>
                                         <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
-                                           class="btn btn-primary">{% translate "Edit" %}</a>
+                                           class="btn {% if is_live %}btn-secondary{% else %}btn-primary{% endif %}">{% translate "Edit" %}</a>
                                     </p>
-                                </div>
-                                {% if is_live %}
-                                    <div class="col-lg-6">
+                                    {% if is_live %}
+                                        <hr />
                                         <h3>{% translate "Share your donation campaign" %}</h3>
                                         <p>
-                                            <a href="#!"
+                                            {% blocktrans trimmed with url=campaign.get_url %}
+                                                Promote your campaign by sharing the following link or the QR code.
+                                            {% endblocktrans %}
+                                        </p>
+                                        <p>
+                                            <a href="{{ campaign.get_url }}"
                                                class="btn btn-outline-primary copy-text"
                                                data-copy-text="{{ campaign.get_url }}">
                                                 <i class="fa fa-clipboard"></i>
-                                                {% trans "Copy link to clipboard" %}
+                                                {% trans "Copy link to your campaign" %}
                                             </a>
                                         </p>
                                         <details>
@@ -98,8 +120,8 @@
                                                  class="img-fluid"
                                                  style="max-width: 300px" />
                                         </details>
-                                    </div>
-                                {% endif %}
+                                    {% endif %}
+                                </div>
                             </div>
                         </div>
                     </div>
