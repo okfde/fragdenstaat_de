@@ -97,6 +97,19 @@
                                         <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
                                            class="btn {% if is_live %}btn-secondary{% else %}btn-primary{% endif %}">{% translate "Edit" %}</a>
                                     </p>
+                                    {% if not is_live %}
+                                        <form class="my-3"
+                                              method="post"
+                                              action="{% url 'fds_donation:campaign-publish' slug=campaign.slug %}">
+                                            {% csrf_token %}
+                                            <p>
+                                                {% blocktranslate trimmed with url=campaign.get_url %}
+                                                    Your campaign is not yet public. You can make it public by clicking the button below.
+                                                {% endblocktranslate %}
+                                            </p>
+                                            <button type="submit" class="btn btn-primary">{% translate "Make campaign public" %}</button>
+                                        </form>
+                                    {% endif %}
                                     {% if is_live %}
                                         <hr />
                                         <h3>{% translate "Share your donation campaign" %}</h3>

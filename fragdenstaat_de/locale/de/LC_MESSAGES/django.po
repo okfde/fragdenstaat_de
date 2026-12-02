@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-12-02 09:54+0000\n"
+"PO-Revision-Date: 2026-12-02 11:33+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -236,6 +236,11 @@ msgstr "Fortgeschritten"
 #: fragdenstaat_de/fds_blog/templates/fds_blog/article_list.html
 msgid "All articles"
 msgstr "Alle Artikel"
+
+#: fragdenstaat_de/fds_donation/forms.py
+#, python-brace-format
+msgid "All donation amount suggestions must be at least {min_amount}."
+msgstr "Alle Spendenbetragsvorschläge müssen mindestens {min_amount} sein."
 
 #: fragdenstaat_de/templates/fcdocs_annotation/annotate_document.html
 msgid "All done! Thanks a lot for your support."
@@ -1069,6 +1074,10 @@ msgstr "Spenden-Banner"
 #, python-format
 msgid "Donation campaign by %(name)s"
 msgstr "Spendenaktion von %(name)s"
+
+#: fragdenstaat_de/fds_donation/views.py
+msgid "Donation campaign has been published."
+msgstr "Deine Spendenaktion ist jetzt öffentlich."
 
 #: fragdenstaat_de/fds_donation/views.py
 msgid "Donation campaign has ended."
@@ -2261,6 +2270,10 @@ msgstr "Mailing wurde vorbereitet."
 msgid "Mailings"
 msgstr "Mailings"
 
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Make campaign public"
+msgstr "Spendenaktion öffentlich schalten"
+
 #: fragdenstaat_de/templates/header.html
 msgid "Make request"
 msgstr "Anfrage stellen"
@@ -2829,6 +2842,10 @@ msgstr "Bitte korrigiere die unten stehenden Fehler."
 #: fragdenstaat_de/fds_mailing/forms.py
 msgid "Please enter a comma separated list of integers."
 msgstr "Bitte geben Sie eine komma-separierte Liste von Ganzzahlen an."
+
+#: fragdenstaat_de/fds_donation/forms.py
+msgid "Please enter a comma separated list of numbers."
+msgstr "Bitte gib eine komma-separierte Liste von Ganzzahlen ein."
 
 #: fragdenstaat_de/fds_blog/templates/fds_blog/search.html
 #: fragdenstaat_de/fds_cms/templates/fds_cms/search.html
@@ -4385,6 +4402,10 @@ msgid "Your campaign is live!"
 msgstr "Deine Spendenaktion ist bereit!"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
+msgid "Your campaign is not yet public. You can make it public by clicking the button below."
+msgstr "Deine Spendenaktion ist noch nicht öffentlich. Du kannst sie veröffentlichen, indem du den folgenden Knopf drückst."
+
+#: fragdenstaat_de/fds_donation/templates/fds_donation/campaign/show.html
 #, python-format
 msgid "Your campaign will end after %(date)s."
 msgstr "Deine Spendenaktion wird nach dem %(date)s enden."
@@ -4636,6 +4657,11 @@ msgstr "aktion/erstellen/"
 msgctxt "url pattern"
 msgid "campaign/edit/<slug:slug>/"
 msgstr "aktion/bearbeiten/<slug:slug>/"
+
+#: fragdenstaat_de/fds_donation/urls.py
+msgctxt "url pattern"
+msgid "campaign/publish/<slug:slug>/"
+msgstr "aktion/veroeffentlichen/<slug:slug>/"
 
 #: fragdenstaat_de/fds_donation/models.py
 #, python-brace-format
@@ -7137,9 +7163,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "More..."
 #~ msgstr "Mehr..."
 
-#~ msgid "My campaigns"
-#~ msgstr "Meine Aktionen"
-
 #~ msgid "Name Not Public"
 #~ msgstr "Anfragesteller/in"
 
@@ -8197,9 +8220,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "This request doesn't need a Public Body!"
 #~ msgstr "Diese Anfrage benötigt keine Behörde!"
-
-#~ msgid "This request is <strong>not public</strong> at the moment. You can make this request public by clicking the button below."
-#~ msgstr "Diese Anfrage ist momentan <strong>nicht öffentlich</strong>. Sie können diese Anfrage öffentlich machen, indem Sie den folgenden Knopf anklicken."
 
 #~ msgid "This request is currently not public. Please consider making it public eventually."
 #~ msgstr "Diese Anfrage ist momentan nicht öffentlich. Bitte machen Sie die Anfrage am Schluss öffentlich."

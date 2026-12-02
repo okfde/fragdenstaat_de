@@ -19,6 +19,7 @@ from .views import (
     edit_donation_campaign,
     get_legacy_redirect,
     make_order,
+    publish_donation_campaign,
     send_donor_login_link,
     show_donation_campaign,
     upgrade_recurrence,
@@ -134,6 +135,11 @@ urlpatterns = [
         pgettext_lazy("url pattern", "campaign/edit/<slug:slug>/"),
         edit_donation_campaign,
         name="campaign-edit",
+    ),
+    path(
+        pgettext_lazy("url pattern", "campaign/publish/<slug:slug>/"),
+        publish_donation_campaign,
+        name="campaign-publish",
     ),
     path(
         pgettext_lazy("url pattern", "campaign/<slug:slug>/"),

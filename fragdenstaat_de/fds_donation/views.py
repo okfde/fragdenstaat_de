@@ -692,15 +692,35 @@ def create_donation_campaign(request):
     return redirect("fds_donation:campaigns")
 
 
+def get_campaign(request, slug, donor=None):
+    qs = get_write_queryset(DonationCampaign.objects.all(), request)
+    if donor:
+        qs.union(DonationCampaign.objects.filter(donor=donor))
+    return get_object_or_404(qs, slug=slug)
+
+
+@require_POST
+def publish_donation_campaign(request, slug):
+    user, donor = get_user_and_donor(request)
+    if not user and not donor:
+        return no_user_or_donor_for_campaign(request)
+
+    campaign = get_campaign(request, slug, donor=donor)
+    if not campaign.public:
+        campaign.public = True
+        campaign.save(update_fields=["public"])
+        messages.add_message(
+            request, messages.SUCCESS, _("Donation campaign has been published.")
+        )
+    return redirect(campaign)
+
+
 def edit_donation_campaign(request, slug):
     user, donor = get_user_and_donor(request)
     if not user and not donor:
         return no_user_or_donor_for_campaign(request)
 
-    qs = get_write_queryset(DonationCampaign.objects.all(), request)
-    if donor:
-        qs.union(DonationCampaign.objects.filter(donor=donor))
-    campaign = get_object_or_404(qs, slug=slug)
+    campaign = get_campaign(request, slug, donor=donor)
     if request.method == "POST":
         form = DonationCampaignForm(
             instance=campaign,
