@@ -15,6 +15,7 @@
 /* global CKEDITOR */
 
 CKEDITOR.allElements = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'];
+CKEDITOR.headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 CKEDITOR.stylesSet.add('default', [
     /* Block Styles */
     // { 'name': 'Text Left', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-left' }},
@@ -82,7 +83,19 @@ CKEDITOR.stylesSet.add('default', [
     { 'name': 'Pull Left', 'element': 'div', 'attributes': { 'class': 'pull-left' }},
     { 'name': 'Pull Right', 'element': 'div', 'attributes': { 'class': 'pull-right' }},
 
-    { 'name': 'Blockquote Reverse', 'element': 'blockquote', 'attributes': { 'class': 'blockquote-reverse' }}
+    { 'name': 'Blockquote Reverse', 'element': 'blockquote', 'attributes': { 'class': 'blockquote-reverse' }},
+
+    /* Heading Styles */
+    { 'name': 'Heading Size 1', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h1' }},
+    { 'name': 'Heading Size 2', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h2' }},
+    { 'name': 'Heading Size 3', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h3' }},
+    { 'name': 'Heading Size 4', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h4' }},
+    { 'name': 'Heading Size 5', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h5' }},
+    { 'name': 'Heading Size 6', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h6' }},
+    { 'name': 'Heading Display 1', 'element': ['h1'], 'attributes': { 'class': 'display-1' }},
+    { 'name': 'Heading Display 2', 'element': ['h2'], 'attributes': { 'class': 'display-2' }},
+    { 'name': 'Heading Display 3', 'element': ['h3'], 'attributes': { 'class': 'display-3' }},
+    { 'name': 'Heading Visually Hidden', 'element': CKEDITOR.headings, 'attributes': { 'class': 'visually-hidden' }}
 ]);
 
 /*
