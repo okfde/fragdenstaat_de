@@ -1018,8 +1018,8 @@ class DonorEmailLinkForm(SpamProtectionMixin, forms.Form):
 class RecurrenceUpgradeForm(forms.Form):
     reference = forms.CharField(widget=forms.HiddenInput, required=False)
 
-    def __init__(self, recurrence=None, choice_count=3, *args, **kwargs):
-        self.recurrence: Recurrence | None = recurrence
+    def __init__(self, recurrence: Recurrence, choice_count=3, *args, **kwargs):
+        self.recurrence = recurrence
         super().__init__(*args, **kwargs)
         self.fields["recurrence"] = forms.ModelChoiceField(
             Recurrence.objects.all(),
@@ -1192,7 +1192,7 @@ class DonationCampaignForm(NewDonationCampaignForm):
         help_text=_("Leave unchecked to keep this a draft."),
     )
 
-    class Meta:
+    class Meta(NewDonationCampaignForm.Meta):
         model = DonationCampaign
         fields = [
             "title",
