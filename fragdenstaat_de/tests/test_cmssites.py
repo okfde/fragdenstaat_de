@@ -178,7 +178,7 @@ def test_cms_configuration_import():
             "run",
             "manage.py",
             "check",
-            "--settings=fragdenstaat_de.settings.development",
-            "--configuration=CMSSiteBase",
+            "--settings=fragdenstaat_de.settings.test",
+            "--configuration=CMSSiteTest",
         ]
     )

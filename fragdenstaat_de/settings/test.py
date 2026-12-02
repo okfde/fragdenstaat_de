@@ -5,18 +5,24 @@ from configurations import values
 os.environ.setdefault("DJANGO_ALLOW_ASYNC_UNSAFE", "true")
 
 from .base import THEME_ROOT, FragDenStaatBase, env
+from .cms import CMSSiteBase
 
 
-class Test(FragDenStaatBase):
-    @property
-    def INSTALLED_APPS(self):
-        return super().INSTALLED_APPS + ["django_extended_makemessages"]
-
+class TestMixin:
     CELERY_TASK_ALWAYS_EAGER = True
     CELERY_TASK_EAGER_PROPAGATES = True
     ALLOWED_HOSTS = ("localhost", "testserver")
 
     DEBUG = False
+
+    DATABASES = values.DatabaseURLValue(
+        "postgis://fragdenstaat_de:fragdenstaat_de@127.0.0.1:5432/fragdenstaat_de"
+    )
+    ELASTICSEARCH_INDEX_PREFIX = "fds_test"
+    ELASTICSEARCH_DSL = {
+        "default": {"hosts": "http://localhost:9200"},
+    }
+    FIXTURE_DIRS = [os.path.join(THEME_ROOT, "tests", "fixtures")]
 
     PASSWORD_HASHERS = [
         "django.contrib.auth.hashers.MD5PasswordHasher",
@@ -31,18 +37,16 @@ class Test(FragDenStaatBase):
     }
 
     TEST_SELENIUM_DRIVER = values.Value("chrome")
-    ROOT_URLCONF = "fragdenstaat_de.tests.urls"
 
     GEOIP_PATH = None
 
-    DATABASES = values.DatabaseURLValue(
-        "postgis://fragdenstaat_de:fragdenstaat_de@127.0.0.1:5432/fragdenstaat_de"
-    )
-    ELASTICSEARCH_INDEX_PREFIX = "fds_test"
-    ELASTICSEARCH_DSL = {
-        "default": {"hosts": "http://localhost:9200"},
-    }
-    FIXTURE_DIRS = [os.path.join(THEME_ROOT, "tests", "fixtures")]
+
+class Test(TestMixin, FragDenStaatBase):
+    @property
+    def INSTALLED_APPS(self):
+        return super().INSTALLED_APPS + ["django_extended_makemessages"]
+
+    ROOT_URLCONF = "fragdenstaat_de.tests.urls"
 
     PAYMENT_VARIANTS = {
         # 'default': ('payments.dummy.DummyProvider', {})
@@ -75,3 +79,7 @@ class Test(FragDenStaatBase):
         "lastschrift": ("froide_payment.provider.LastschriftProvider", {}),
         "banktransfer": ("froide_payment.provider.BanktransferProvider", {}),
     }
+
+
+class CMSSiteTest(TestMixin, CMSSiteBase):
+    pass
