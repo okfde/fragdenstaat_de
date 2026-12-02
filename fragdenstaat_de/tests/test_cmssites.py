@@ -1,3 +1,4 @@
+import subprocess
 from contextlib import contextmanager
 
 from django.contrib.sites.models import Site
@@ -168,3 +169,16 @@ def test_cms_ubf(client, settings, dummy_user):
 
         response = client.get("/does-not-exist/", headers=headers)
         assert response.status_code == 404
+
+
+def test_cms_configuration_import():
+    subprocess.check_call(
+        [
+            "uv",
+            "run",
+            "manage.py",
+            "check",
+            "--settings=fragdenstaat_de.settings.development",
+            "--configuration=CMSSiteBase",
+        ]
+    )
