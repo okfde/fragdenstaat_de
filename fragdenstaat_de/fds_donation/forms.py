@@ -1181,7 +1181,7 @@ class DonationCampaignForm(NewDonationCampaignForm):
     purpose = forms.ChoiceField(
         required=False,
         label=_("Purpose"),
-        choices=settings.DONATION_DEFAULT_PURPOSES,
+        choices=getattr(settings, "DONATION_DEFAULT_PURPOSES", [("", DEFAULT_PURPOSE)]),
         widget=BootstrapSelect,
     )
 
