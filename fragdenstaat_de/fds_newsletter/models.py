@@ -279,9 +279,15 @@ class Subscriber(models.Model):
 
     def clean(self):
         nl_qs = Subscriber.objects.filter(newsletter=self.newsletter)
-        if self.email and nl_qs.filter(user__email=self.email).exists():
+        if (
+            self.email
+            and nl_qs.exclude(id=self.id).filter(user__email=self.email).exists()
+        ):
             raise ValidationError(_("User with that email already present."))
-        elif self.user and nl_qs.filter(email=self.user.email).exists():
+        elif (
+            self.user
+            and nl_qs.exclude(id=self.id).filter(email=self.user.email).exists()
+        ):
             raise ValidationError(_("Email for this user already present."))
 
     def get_name(self):
