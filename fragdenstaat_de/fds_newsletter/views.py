@@ -372,3 +372,31 @@ def newsletter_user_settings(request):
         messages.add_message(request, messages.ERROR, form.errors)
 
     return redirect("account-settings")
+
+
+def manage_subscriptions(request, newsletter_slug, pk, activation_code):
+    newsletter = get_object_or_404(Newsletter, slug=newsletter_slug)
+    subscriber = get_object_or_404(
+        Subscriber, newsletter=newsletter, pk=pk, activation_code=activation_code
+    )
+    subscribers = (
+        Subscriber.objects.filter(
+            user=subscriber.user, email=subscriber.email, subscribed__isnull=False
+        )
+        .select_related("newsletter")
+        .prefetch_related("tags")
+    )
+    for subscriber in subscribers:
+        subscribed_segments = Segment.objects.filter(
+            user_editable=True, tags__in=subscriber.tags.all()
+        ).distinct()
+        subscriber.subscribed_segments = subscribed_segments
+
+    return render(
+        request,
+        "fds_newsletter/manage.html",
+        {
+            "subscribers": subscribers,
+            "reference": request.GET.get("pk_campaign", ""),
+        },
+    )

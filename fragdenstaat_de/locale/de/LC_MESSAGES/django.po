@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-12-03 09:56+0000\n"
+"PO-Revision-Date: 2026-12-03 12:20+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -535,6 +535,10 @@ msgstr "Dauerspende kündigen"
 msgid "Cancellation"
 msgstr "Kündigung"
 
+#: fragdenstaat_de/fds_newsletter/models.py
+msgid "Cannot negate and be user editable"
+msgstr "Kann nicht negieren und editierbar von Usern sein"
+
 #: fragdenstaat_de/fds_blog/templates/fds_blog/article_list.html
 msgid "Categories…"
 msgstr "Kategorien…"
@@ -632,6 +636,10 @@ msgstr "Bestätigungsdatum entfernen"
 #, python-format
 msgid "Click the <strong class=\"highlight\">confirmation link</strong> in the email from %(SITE_NAME)s."
 msgstr "Klicke <strong class=\"highlight\">den Bestätigungs-Link</strong> in der E-Mail von %(SITE_NAME)s."
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
+msgid "Clicked the wrong link?"
+msgstr "Den falschen Link geklickt?"
 
 #: fragdenstaat_de/templates/header.html
 msgid "Climate Helpdesk"
@@ -1829,6 +1837,10 @@ msgstr ""
 "Beste Grüße\n"
 "%(site_name)s"
 
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribed.html
+msgid "Hello!"
+msgstr "Hallo!"
+
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/email/subscriber_batch_confirm.txt
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/email/subscriber_confirm.txt
 #, python-format
@@ -1990,6 +2002,10 @@ msgstr "Wenn angegeben, wird diese Seite als Vorgänger in den Breadcrumbs angez
 #: fragdenstaat_de/fds_newsletter/forms.py
 msgid "If you decide to receive the newsletter, you will receive emails about current and relevant investigations, lawsuits and campaigns. You can cancel anytime."
 msgstr "Wenn Sie sich für den Newsletter entscheiden, dann erhalten Sie E-Mails zu aktuellen und relevanten Recherchen, Klagen und Kampagnen. Sie können ihn jederzeit abbestellen."
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
+msgid "If you did not intent for this to happen, you can undo it."
+msgstr "Falls du das nicht wolltest, kannst du es hier rückgängig machen."
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donation_form.html
 msgid "If you want to change the payment method, please cancel your recurring donation and create a new one here."
@@ -2447,6 +2463,7 @@ msgstr "Neuigkeiten"
 #: fragdenstaat_de/fds_mailing/cms_plugins.py
 #: fragdenstaat_de/fds_newsletter/cms_plugins.py
 #: fragdenstaat_de/fds_newsletter/forms.py
+#: fragdenstaat_de/fds_newsletter/views.py
 msgid "Newsletter"
 msgstr "Newsletter"
 
@@ -3029,6 +3046,10 @@ msgstr "Zufällige Split-Mailings erstellt."
 #: fragdenstaat_de/fds_mailing/cms_plugins.py
 msgid "Raw Code"
 msgstr "Rohquelltext"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
+msgid "Re-subscribe now"
+msgstr "Wieder abonnieren"
 
 #: fragdenstaat_de/fds_cms/templates/cms/plugins/primarylink/campaign.html
 #: fragdenstaat_de/fds_mailing/templates/fds_mailing/plugins/archive.html
@@ -4046,6 +4067,7 @@ msgid "Unsubscribe from this topic"
 msgstr "Thema abbstellen"
 
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
 msgid "Unsubscribed"
 msgstr "Abbestellt"
 
@@ -4205,6 +4227,10 @@ msgstr "Schade, dass du deinen Dauerauftrag kündigen möchtest. Wenn du das auc
 msgid "We automatically import the message from frontex for you and permanently store it on FragDenStaat."
 msgstr "Wir importieren die Nachricht von Frontex automatisch für Sie und speichern sie dauerhaft auf FragDenStaat."
 
+#: fragdenstaat_de/fds_newsletter/views.py
+msgid "We could not find a recent unsubscription."
+msgstr "Wir konnten keine kürzliche Abmeldung finden."
+
 #: fragdenstaat_de/fds_donation/views.py
 msgid "We have no associated donations with your account. If you have donated, let us know! Otherwise feel free to donate below."
 msgstr "Wir haben keine mit Deinem Konto verknüpften Spenden gefunden. Falls Du gespendet hast, lasse es uns wissen! Ansonsten hast Du weiter unten die Gelegenheit zu spenden."
@@ -4213,9 +4239,18 @@ msgstr "Wir haben keine mit Deinem Konto verknüpften Spenden gefunden. Falls Du
 msgid "We have sent you a link to access your donations."
 msgstr "Wir haben dir einen Link zu deinem Spenderprofil geschickt."
 
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribed.html
+#, python-format
+msgid "We have unsubscribed you with the email address <strong>%(email)s</strong> from our list."
+msgstr "Wir haben dich mit deiner E-Mail-Adresse <strong>%(email)s</strong> von unserer Liste genommen."
+
 #: fragdenstaat_de/fds_donation/views.py
 msgid "We send you an email to confirm your new email address."
 msgstr "Wir haben dir eine E-Mail gesendet zum Bestätigen deiner neuen E-Mail-Adresse."
+
+#: fragdenstaat_de/fds_newsletter/views.py
+msgid "We subscribed you again."
+msgstr "Wir haben dein Abo wieder aktiviert."
 
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
 msgid "We'd love to know why you chose to unsubscribe."
@@ -4277,6 +4312,10 @@ msgstr "Du bist schon in unserem Newsletter."
 #: fragdenstaat_de/fds_donation/views.py
 msgid "You are logged in with a different account than the one associated with this donor."
 msgstr "Du bist mit einem anderen Konto eingeloggt als das, was mit dem Spenderprofil verknüpft ist."
+
+#: fragdenstaat_de/fds_newsletter/views.py
+msgid "You are not subscribed to this topic."
+msgstr "Du hast diese Thema nicht abonniert."
 
 #: fragdenstaat_de/fds_donation/forms.py
 #, python-brace-format
@@ -4377,8 +4416,8 @@ msgstr "Du erhältst den %s."
 
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
 #, python-format
-msgid "You successfully unsubscribed from %(newsletter)s."
-msgstr "Du hast Dich erfolgreich vom %(newsletter)s abgemeldet."
+msgid "You successfully unsubscribed %(email)s"
+msgstr "Du hast %(email)s erfolgreich abgemeldet"
 
 #: fragdenstaat_de/fds_donation/templates/fds_donation/donor_detail.html
 msgid "You will receive a donation receipt at the start of each year via e-mail."

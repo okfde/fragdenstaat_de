@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% load form_helper %}
+{% block title %}
+    {% translate "Unsubscribed" %}
+{% endblock title %}
+{% block app_body %}
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h1>
+                {% blocktrans trimmed %}
+                    Manage your subscriptions
+                {% endblocktrans %}
+            </h1>
+            {% for subscriber in subscribers %}
+                <div class="card mb-3">
+                    <div class="card-header">
+                        {% blocktrans trimmed with newsletter=subscriber.newsletter.title %}
+                            {{ newsletter }}
+                        {% endblocktrans %}
+                    </div>
+                    <div class="card-body">
+                        {% if newsletter.description %}
+                            <p>{{ newsletter.description|linebreaksbr }}</p>
+                            <hr />
+                        {% endif %}
+                        <p>
+                            {% blocktrans trimmed with email=subscriber.get_email %}
+                                You are subscribed with <strong>{{ email }}</strong>.
+                            {% endblocktrans %}
+                        </p>
+                        {% if subscriber.subscribed_segments %}
+                            <p>{% translate "You can unsubscribe from these topics:" %}</p>
+                            <ul class="list-unstyled">
+                                {% for segment in subscriber.subscribed_segments %}
+                                    <li>
+                                        <h4>{{ segment.name }}</h4>
+                                        <form action="{% url 'newsletter_unsegment' newsletter_slug=subscriber.newsletter.slug pk=subscriber.pk activation_code=subscriber.activation_code segment_id=segment.id %}"
+                                              method="post">
+                                            {% csrf_token %}
+                                            <button class="btn btn-secondary btn-sm" type="submit">{% translate "Unsubscribe from this topic" %}</button>
+                                        </form>
+                                        <hr />
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
+                        <form action="{{ subscriber.get_unsubscribe_url }}" method="post">
+                            {% csrf_token %}
+                            <p class="mt-5">
+                                <button class="btn btn-secondary" type="submit">
+                                    {% if subscriber.subscribed_segments %}
+                                        {% translate "Unsubscribe completely" %}
+                                    {% else %}
+                                        {% translate "Unsubscribe" %}
+                                    {% endif %}
+                                </button>
+                            </p>
+                        </form>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endblock app_body %}
