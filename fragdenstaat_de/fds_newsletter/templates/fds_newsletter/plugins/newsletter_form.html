@@ -16,9 +16,9 @@
         </div>
     </div>
     <label for="newsletter_id_email_field_{{ instance.pk }}"
-           class="visually-hidden">{% trans "E-mail address" %}</label>
+           class="visually-hidden">{% trans "Email address" %}</label>
     <div class="input-group w-100">
-        <input placeholder="{% trans "E-mail address" %}"
+        <input placeholder="{% trans "Email address" %}"
                class="form-control"
                type="email"
                name="email"
@@ -34,4 +34,5 @@
             <span class="d-md-none d-lg-inline">{% trans "Subscribe" %}</span>
         </button>
     </div>
+    {% include "newsletter/consent.html" %}
 </form>

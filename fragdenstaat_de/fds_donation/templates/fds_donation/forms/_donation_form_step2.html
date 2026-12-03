@@ -73,6 +73,7 @@
                         <div class="card-body">
                             <p>{% trans "Receive our newsletter about freedom of information in German." %}</p>
                             {% render_field form.contact stacked=True show_label=False %}
+                            {% include "newsletter/consent.html" %}
                         </div>
                     </fieldset>
                 </div>
