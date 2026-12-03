@@ -522,6 +522,7 @@ class Mailing(models.Model):
     def get_email_context(self):
         ctx = {
             "mailing": self,
+            "segment": self.segments.filter(user_editable=True).first(),
             "newsletter": self.newsletter,
         }
         return ctx
@@ -569,6 +570,11 @@ class Mailing(models.Model):
     def get_email_content(self, context) -> EmailContent:
         if not self.email_template:
             raise ValueError("No email template set")
+
+        if "subscriber" in context and "segment" in context:
+            context["unsegment_url"] = context["subscriber"].get_unsegment_url(
+                context["segment"], reference=self.mailing_ident
+            )
 
         email_content = self.email_template.get_email_content(context)
 
@@ -728,7 +734,7 @@ class MailingMessage(models.Model):
         return "MailingRecipient  %s (%s)" % (self.email, self.mailing)
 
     def get_email_context(self):
-        ctx = {"user": self.user, "donor": self.donor}
+        ctx = {"user": self.user, "donor": self.donor, "email": self.email}
         # Try to find a user
         if not self.user and self.subscriber and self.subscriber.user:
             ctx["user"] = self.subscriber.user
@@ -758,6 +764,9 @@ class MailingMessage(models.Model):
         if self.subscriber:
             # Set unsubscribe URL again with unsubscribe reference
             ctx["unsubscribe_url"] = self.subscriber.get_unsubscribe_url(
+                reference=self.mailing.mailing_ident
+            )
+            ctx["manage_url"] = self.subscriber.get_manage_url(
                 reference=self.mailing.mailing_ident
             )
 

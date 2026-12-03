@@ -52,13 +52,24 @@
                 <br>
                 <a href="mailto:info@fragdenstaat.de">info@fragdenstaat.de</a> | <a href="{{ site_url }}">fragdenstaat.de</a>
                 <br>
+                {% if unsegment_url %}
+                    Dies ist eine themen-spezifische E-Mail{% if segment %}zum Thema {{ segment.name }}{% endif %}. <a href="{{ unsegment_url }}">Du kannst dich hier von dem Thema abmelden.</a>
+                    <br>
+                    <br>
+                {% endif %}
                 {% if unsubscribe_url %}
                     <br>
-                    {% if newsletter and not newsletter.visible %}
-                        Du kannst dich <a href="{{ unsubscribe_url }}">hier von dieser Liste abmelden</a>. Weitere Informationen findest du in unserer <a href="https://fragdenstaat.de/datenschutzerklaerung/">Datenschutzrichtlinie</a>.
-                    {% else %}
-                        Du hast diese Mitteilung erhalten, weil du dich in die Mailingliste eingetragen hast. Du kannst dich <a href="{{ unsubscribe_url }}">hier von dieser Liste abmelden</a>. Weitere Informationen findest du in unserer <a href="https://fragdenstaat.de/datenschutzerklaerung/">Datenschutzrichtlinie</a>.
+                    Diese E-Mail wurde versandt an {{ email }}.
+                    {% if newsletter and newsletter.visible %}
+                        Du erhältst sie, weil Du unseren Newsletter abonniert hast.
                     {% endif %}
+                    {% if manage_url %}
+                        Du kannst <a href="{{ manage_url }}">hier Deine Einstellungen aktualisieren</a> oder <a href="{{ unsubscribe_url }}">Dich abmelden</a>.
+                    {% else %}
+                        Du kannst Dich <a href="{{ unsubscribe_url }}">hier abmelden</a>.
+                    {% endif %}
+                    <br>
+                    Weitere Informationen findest du in unserer <a href="https://fragdenstaat.de/datenschutzerklaerung/">Datenschutzerklärung</a>.
                 {% else %}
                     <br>
                     <a href="https://fragdenstaat.de/datenschutzerklaerung/">Datenschutzerklärung</a>
