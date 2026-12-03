@@ -1220,10 +1220,6 @@ msgstr "Duplikat-Flag entfernt."
 msgid "E-Mail Body"
 msgstr "E-Mail-Body"
 
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/plugins/newsletter_form.html
-msgid "E-mail address"
-msgstr "E-Mail"
-
 #: fragdenstaat_de/fds_donation/forms.py
 msgid "E.g. 5,10,20,50"
 msgstr "z.B. 5, 10, 20, 50"
@@ -1309,6 +1305,10 @@ msgstr "E-Mail-Story"
 #: fragdenstaat_de/fds_mailing/templates/fds_mailing/emailtemplate_update_form.html
 msgid "Email Template"
 msgstr "E-Mail-Vorlage"
+
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/plugins/newsletter_form.html
+msgid "Email address"
+msgstr "E-Mailadresse"
 
 #: fragdenstaat_de/fds_donation/admin.py
 msgid "Email confirmed"
@@ -1998,10 +1998,6 @@ msgstr "Falls nicht im Segment ‘{segment}’"
 #: fragdenstaat_de/fds_cms/models.py
 msgid "If present, this page will be displayed as the ancestor in the breadcrumbs."
 msgstr "Wenn angegeben, wird diese Seite als Vorgänger in den Breadcrumbs angezeigt."
-
-#: fragdenstaat_de/fds_newsletter/forms.py
-msgid "If you decide to receive the newsletter, you will receive emails about current and relevant investigations, lawsuits and campaigns. You can cancel anytime."
-msgstr "Wenn Sie sich für den Newsletter entscheiden, dann erhalten Sie E-Mails zu aktuellen und relevanten Recherchen, Klagen und Kampagnen. Sie können ihn jederzeit abbestellen."
 
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe_feedback.html
 msgid "If you did not intent for this to happen, you can undo it."
@@ -6278,6 +6274,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "E-Mail only"
 #~ msgstr "Nur E-Mail"
 
+#~ msgid "E-mail address"
+#~ msgstr "E-Mail"
+
 #~ msgid "E-mail and password do not match."
 #~ msgstr "E-Mailadresse und Passwort passen nicht zusammen."
 
@@ -6286,9 +6285,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "Email Address for Freedom of Information Requests"
 #~ msgstr "E-Mailadresse für Informationsfreiheitsanfragen"
-
-#~ msgid "Email address"
-#~ msgstr "E-Mailadresse"
 
 #~ msgid "Email addresses are confirmed"
 #~ msgstr "E-Mail-Adressen wurden bestätigt"
@@ -6852,6 +6848,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "If you could not find the information you are looking for, write a request below."
 #~ msgstr "Falls Sie die gewünschten Informationen nicht finden konnten, stellen Sie unten eine Anfrage."
+
+#~ msgid "If you decide to receive the newsletter, you will receive emails about current and relevant investigations, lawsuits and campaigns. You can cancel anytime."
+#~ msgstr "Wenn Sie sich für den Newsletter entscheiden, dann erhalten Sie E-Mails zu aktuellen und relevanten Recherchen, Klagen und Kampagnen. Sie können ihn jederzeit abbestellen."
 
 #~ msgid "If you don't want your request to be immediately public, uncheck this. We will automatically publish the request some time after the last message or you can decide to publish the request yourself before that."
 #~ msgstr "Wenn Sie nicht wollen, dass Ihre Anfrage sofort öffentlich ist, entfernen Sie den Haken. Wir werden die Anfrage automatisch einige Zeit nach der letzten Nachricht veröffentlichen oder Sie können die Anfrage selbst vorher veröffentlichen."

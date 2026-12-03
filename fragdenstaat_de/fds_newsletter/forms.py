@@ -3,6 +3,8 @@ from urllib.parse import parse_qsl, unquote
 from django import forms
 from django.conf import settings
 from django.forms import ModelForm
+from django.template.loader import render_to_string
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 
 from froide.helper.spam import SpamProtectionMixin
@@ -154,9 +156,7 @@ class NewsletterUserExtra:
             coerce=lambda x: bool(int(x)),
             required=True,
             label=_("Newsletter"),
-            help_text=_(
-                "If you decide to receive the newsletter, you will receive emails about current and relevant investigations, lawsuits and campaigns. You can cancel anytime."
-            ),
+            help_text=mark_safe(render_to_string("newsletter/consent.html")),
             error_messages={"required": _("You have to decide.")},
         )
 
