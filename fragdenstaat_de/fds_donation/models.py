@@ -1490,7 +1490,7 @@ def campaign_image(instance=None, filename=None):
 class DonationCampaign(models.Model):
     title = models.CharField(max_length=255)
     token = models.CharField(max_length=12, unique=True, default=generate_random_token)
-    slug = models.SlugField()
+    slug = models.SlugField(db_index=False)
     description = models.TextField(blank=True)
     created = models.DateTimeField(default=timezone.now)
     campaign_type = models.CharField(

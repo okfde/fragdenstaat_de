@@ -20,17 +20,22 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
+        migrations.AlterField(
+            model_name='donationcampaign',
+            name='slug',
+            field=models.SlugField(db_index=False),
+        ),
         migrations.AddField(
+            model_name='donationcampaign',
+            name='token',
+            field=models.CharField(blank=True, max_length=12),
+        ),
+        migrations.RunPython(
+            migrate_slug_to_token
+        ),
+        migrations.AlterField(
             model_name='donationcampaign',
             name='token',
             field=models.CharField(default=fragdenstaat_de.fds_donation.models.generate_random_token, max_length=12, unique=True),
         ),
-        migrations.AlterField(
-            model_name='donationcampaign',
-            name='slug',
-            field=models.SlugField(),
-        ),
-        migrations.RunPython(
-            migrate_slug_to_token
-        )
     ]
