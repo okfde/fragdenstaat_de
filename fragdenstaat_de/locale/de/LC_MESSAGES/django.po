@@ -278,6 +278,14 @@ msgid "Amount last year"
 msgstr "Betrag letztes Jahr"
 
 #: fragdenstaat_de/fds_donation/admin.py
+msgid "Amount promised"
+msgstr "Versprochener Betrag"
+
+#: fragdenstaat_de/fds_donation/admin.py
+msgid "Amount received"
+msgstr "Erhaltener Betrag"
+
+#: fragdenstaat_de/fds_donation/admin.py
 msgid "Amount total"
 msgstr "Betrag insgesamt"
 
@@ -5838,12 +5846,6 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "All bodies that work on administrative tasks of this jurisdiction."
 #~ msgstr "Alle Einrichtungen, die Verwaltungs­aufgaben des Landes wahrnehmen."
-
-#~ msgid "Amount promised"
-#~ msgstr "Versprochener Betrag"
-
-#~ msgid "Amount received"
-#~ msgstr "Erhaltener Betrag"
 
 #~ msgid "Apply"
 #~ msgstr "Übernehmen"

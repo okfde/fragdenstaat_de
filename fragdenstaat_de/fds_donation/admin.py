@@ -1754,11 +1754,33 @@ class DonationCampaignAdmin(admin.ModelAdmin):
         "start_date",
         "end_date",
         "public",
+        "amount_promised",
+        "amount_received",
     )
     list_filter = (
         "public",
         make_daterangefilter("start_date", _("Start date")),
         make_daterangefilter("end_date", _("End date")),
     )
+    readonly_fields = ("token",)
     search_fields = ("title", "user__email", "donor__email")
     raw_id_fields = ("user", "donor")
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        qs = qs.annotate(
+            amount_total=Sum(
+                "donations__donation__amount",
+                filter=Q(donations__donation__completed=True),
+            ),
+            amount_received_total=Sum("donations__donation__amount_received"),
+        )
+        return qs
+
+    @admin.display(description=_("Amount promised"), ordering="amount_total")
+    def amount_promised(self, obj):
+        return obj.amount_total
+
+    @admin.display(description=_("Amount received"), ordering="amount_received_total")
+    def amount_received(self, obj):
+        return obj.amount_received_total
