@@ -62,6 +62,7 @@ def get_email_context(subscriber):
         "site_url": settings.SITE_URL,
         "domain": site.domain,
         "unsubscribe_url": subscriber.get_unsubscribe_url(),
+        "manage_url": subscriber.get_unsubscribe_url(),
         "STATIC_URL": settings.STATIC_URL,
         "MEDIA_URL": settings.MEDIA_URL,
         "unsubscribe_reference": "{prefix}{pk}".format(
@@ -401,6 +402,41 @@ class Subscriber(models.Model):
                     "newsletter_slug": self.newsletter.slug,
                     "pk": self.pk,
                     "activation_code": self.activation_code,
+                },
+            )
+            + unsub_ref
+        )
+
+    def get_manage_url(self, reference=""):
+        ref = ""
+        if reference:
+            ref = f"?pk_campaign={reference}"
+        return (
+            settings.SITE_URL
+            + reverse(
+                "newsletter_manage_subscriptions",
+                kwargs={
+                    "newsletter_slug": self.newsletter.slug,
+                    "pk": self.pk,
+                    "activation_code": self.activation_code,
+                },
+            )
+            + ref
+        )
+
+    def get_unsegment_url(self, segment: "Segment", reference=""):
+        unsub_ref = ""
+        if reference:
+            unsub_ref = f"?pk_campaign={reference}"
+        return (
+            settings.SITE_URL
+            + reverse(
+                "newsletter_unsegment",
+                kwargs={
+                    "newsletter_slug": self.newsletter.slug,
+                    "pk": self.pk,
+                    "activation_code": self.activation_code,
+                    "segment_id": segment.id,
                 },
             )
             + unsub_ref

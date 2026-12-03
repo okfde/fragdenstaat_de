@@ -8,31 +8,28 @@
     <div class="row justify-content-center">
         <div class="col-md-10">
             <h1>
-                {% blocktrans trimmed %}
-                    You successfully unsubscribed from {{ newsletter }}.
+                {% blocktrans trimmed with email=subscriber.get_email %}
+                    You successfully unsubscribed {{ email }}
                 {% endblocktrans %}
             </h1>
             <div class="card mb-3">
                 <div class="card-header">{% translate "Clicked the wrong link?" %}</div>
                 <div class="card-body">
-                    <p>
-                        {% blocktranslate trimmed with email=subscriber.email %}
-                            We unsubscribed <strong>{{ email }}</strong>. If you did not intent for this to happen, you can undo
-                            it.
-                        {% endblocktranslate %}
-                        <form method="post"
-                              action="{% url 'newsletter_undo_unsubscribe' newsletter_slug=subscriber.newsletter.slug %}">
-                            {% csrf_token %}
+                    <p>{% translate "If you did not intent for this to happen, you can undo it." %}</p>
+                    <form method="post"
+                          action="{% url 'newsletter_undo_unsubscribe' newsletter_slug=subscriber.newsletter.slug %}">
+                        {% csrf_token %}
+                        <p>
                             <button class="btn btn-primary" type="submit">{% translate "Re-subscribe now" %}</button>
-                        </form>
-                    </p>
+                        </p>
+                    </form>
                 </div>
             </div>
             <p>{% trans "We'd love to know why you chose to unsubscribe." %}</p>
             <form method="post" action="">
                 {% csrf_token %}
                 {% render_form form %}
-                <input type="submit" class="btn btn-primary" value="{% trans " Submit" %}">
+                <input type="submit" class="btn btn-primary" value="{% trans "Submit" %}">
             </form>
         </div>
     </div>
