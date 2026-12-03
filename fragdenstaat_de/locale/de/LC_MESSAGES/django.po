@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-04-01 15:30+0200\n"
-"PO-Revision-Date: 2026-12-02 11:33+0000\n"
+"PO-Revision-Date: 2026-12-03 09:56+0000\n"
 "Last-Translator: Anett Seeker <anett.seeker@okfn.de>\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -4024,6 +4024,7 @@ msgid "Unit"
 msgstr "Einheit"
 
 #: fragdenstaat_de/fds_newsletter/admin.py
+#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe.html
 msgid "Unsubscribe"
 msgstr "Abbestellen"
@@ -4312,8 +4313,8 @@ msgid "You can only send to one user at a time."
 msgstr "Sie können mit dieser Aktion nur ein:e Nutzer*in adressieren."
 
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "You can unsubscribe from these topics"
-msgstr "Du kannst dich von diesen Themen abmelden"
+msgid "You can unsubscribe from these topics:"
+msgstr "Du kannst dich von diesen Themen abmelden:"
 
 #: fragdenstaat_de/fds_donation/views.py
 msgid "You cannot access this donor with the current account."
@@ -4645,8 +4646,8 @@ msgstr "kampagne/"
 
 #: fragdenstaat_de/fds_donation/urls.py
 msgctxt "url pattern"
-msgid "campaign/<slug:slug>/"
-msgstr "aktion/<slug:slug>/"
+msgid "campaign/<slug:slug>-<slug:token>/"
+msgstr "aktion/<slug:slug>-<slug:token>/"
 
 #: fragdenstaat_de/fds_donation/urls.py
 msgctxt "url pattern"
@@ -4655,13 +4656,13 @@ msgstr "aktion/erstellen/"
 
 #: fragdenstaat_de/fds_donation/urls.py
 msgctxt "url pattern"
-msgid "campaign/edit/<slug:slug>/"
-msgstr "aktion/bearbeiten/<slug:slug>/"
+msgid "campaign/edit/<slug:slug>-<slug:token>/"
+msgstr "aktion/bearbeiten/<slug:slug>-<slug:token>/"
 
 #: fragdenstaat_de/fds_donation/urls.py
 msgctxt "url pattern"
-msgid "campaign/publish/<slug:slug>/"
-msgstr "aktion/veroeffentlichen/<slug:slug>/"
+msgid "campaign/publish/<slug:slug>-<slug:token>/"
+msgstr "aktion/veroeffentlichen/<slug:slug>-<slug:token>/"
 
 #: fragdenstaat_de/fds_donation/models.py
 #, python-brace-format
@@ -5837,6 +5838,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "All bodies that work on administrative tasks of this jurisdiction."
 #~ msgstr "Alle Einrichtungen, die Verwaltungs­aufgaben des Landes wahrnehmen."
+
+#~ msgid "Amount promised"
+#~ msgstr "Versprochener Betrag"
 
 #~ msgid "Amount received"
 #~ msgstr "Erhaltener Betrag"

@@ -132,17 +132,17 @@ urlpatterns = [
         name="campaign-create",
     ),
     path(
-        pgettext_lazy("url pattern", "campaign/edit/<slug:slug>/"),
+        pgettext_lazy("url pattern", "campaign/edit/<slug:slug>-<slug:token>/"),
         edit_donation_campaign,
         name="campaign-edit",
     ),
     path(
-        pgettext_lazy("url pattern", "campaign/publish/<slug:slug>/"),
+        pgettext_lazy("url pattern", "campaign/publish/<slug:slug>-<slug:token>/"),
         publish_donation_campaign,
         name="campaign-publish",
     ),
     path(
-        pgettext_lazy("url pattern", "campaign/<slug:slug>/"),
+        pgettext_lazy("url pattern", "campaign/<slug:slug>-<slug:token>/"),
         show_donation_campaign,
         name="campaign",
     ),

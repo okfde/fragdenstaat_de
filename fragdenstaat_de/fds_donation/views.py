@@ -11,7 +11,6 @@ from django.http import HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
-from django.utils.crypto import get_random_string
 from django.utils.html import format_html
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.http import require_POST
@@ -683,29 +682,26 @@ def create_donation_campaign(request):
         campaign = form.save(commit=False)
         campaign.user = user
         campaign.donor = donor
-        token = get_random_string(
-            10, allowed_chars="abcdefghijklmnopqrstuvwxyz0123456789"
-        )
-        campaign.slug = "{}-{}".format(slugify(campaign.title[:200]), token)
+        campaign.slug = slugify(campaign.title[:200])
         campaign.save()
         return redirect(campaign)
     return redirect("fds_donation:campaigns")
 
 
-def get_campaign(request, slug, donor=None):
+def get_campaign(request, token: str, donor=None):
     qs = get_write_queryset(DonationCampaign.objects.all(), request)
     if donor:
         qs.union(DonationCampaign.objects.filter(donor=donor))
-    return get_object_or_404(qs, slug=slug)
+    return get_object_or_404(qs, token=token)
 
 
 @require_POST
-def publish_donation_campaign(request, slug):
+def publish_donation_campaign(request, slug, token):
     user, donor = get_user_and_donor(request)
     if not user and not donor:
         return no_user_or_donor_for_campaign(request)
 
-    campaign = get_campaign(request, slug, donor=donor)
+    campaign = get_campaign(request, token, donor=donor)
     if not campaign.public:
         campaign.public = True
         campaign.save(update_fields=["public"])
@@ -715,12 +711,12 @@ def publish_donation_campaign(request, slug):
     return redirect(campaign)
 
 
-def edit_donation_campaign(request, slug):
+def edit_donation_campaign(request, slug, token):
     user, donor = get_user_and_donor(request)
     if not user and not donor:
         return no_user_or_donor_for_campaign(request)
 
-    campaign = get_campaign(request, slug, donor=donor)
+    campaign = get_campaign(request, token, donor=donor)
     if request.method == "POST":
         form = DonationCampaignForm(
             instance=campaign,
@@ -731,6 +727,8 @@ def edit_donation_campaign(request, slug):
             form.save()
             return redirect(campaign)
     else:
+        if campaign.slug != slug:
+            return redirect(campaign.get_absolute_url(), permanent=True)
         form = DonationCampaignForm(instance=campaign)
     return render(
         request,
@@ -772,7 +770,7 @@ def get_campaign_donation_form(request, campaign):
     form = form_factory.make_form(
         user=request.user,
         request=request,
-        action=reverse("fds_donation:campaign", kwargs={"slug": campaign.slug}),
+        action=campaign.get_absolute_url(),
         form_class=CampaignDonationForm,
         **kwargs,
     )
@@ -780,11 +778,14 @@ def get_campaign_donation_form(request, campaign):
     return form
 
 
-def show_donation_campaign(request, slug):
+def show_donation_campaign(request, slug, token):
     qs = get_read_queryset(
         DonationCampaign.objects.all(), request, public_field="public"
     ).select_related("user", "donor", "theme")
-    campaign = get_object_or_404(qs, slug=slug)
+    campaign = get_object_or_404(qs, token=token)
+    if campaign.slug != slug:
+        return redirect(campaign.get_absolute_url(), permanent=True)
+
     now = timezone.now()
     donor = get_donor_from_request(request)
     can_edit = has_authenticated_access(campaign, request)

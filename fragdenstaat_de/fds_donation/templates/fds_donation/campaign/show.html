@@ -94,13 +94,13 @@
                                         </p>
                                     {% endif %}
                                     <p>
-                                        <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}"
+                                        <a href="{{ campaign.get_absolute_edit_url }}"
                                            class="btn {% if is_live %}btn-secondary{% else %}btn-primary{% endif %}">{% translate "Edit" %}</a>
                                     </p>
                                     {% if not is_live %}
                                         <form class="my-3"
                                               method="post"
-                                              action="{% url 'fds_donation:campaign-publish' slug=campaign.slug %}">
+                                              action="{% url 'fds_donation:campaign-publish' slug=campaign.slug token=campaign.token %}">
                                             {% csrf_token %}
                                             <p>
                                                 {% blocktranslate trimmed with url=campaign.get_url %}

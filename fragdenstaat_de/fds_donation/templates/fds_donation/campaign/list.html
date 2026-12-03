@@ -16,7 +16,7 @@
                         {{ campaign.title }}
                     </a>
                     -
-                    <a href="{% url 'fds_donation:campaign-edit' slug=campaign.slug %}">{% translate "Edit" %}</a>
+                    <a href="{{ campaign.get_absolute_edit_url }}">{% translate "Edit" %}</a>
                 </li>
             {% endfor %}
         </ul>

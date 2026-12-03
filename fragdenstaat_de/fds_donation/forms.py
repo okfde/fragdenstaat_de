@@ -16,6 +16,7 @@ from django.utils.translation import pgettext_lazy
 
 from froide_payment.forms import StartPaymentMixin
 from froide_payment.utils import interval_description
+from slugify import slugify
 
 from froide.account.utils import parse_address
 from froide.helper.content_urls import get_content_url
@@ -1241,6 +1242,10 @@ class DonationCampaignForm(NewDonationCampaignForm):
             if start_date > self.cleaned_data["end_date"]:
                 raise forms.ValidationError(_("Start date cannot be after end date."))
         return start_date
+
+    def save(self, commit=True):
+        self.instance.slug = slugify(self.instance.title[:200])
+        return super().save(commit=commit)
 
 
 class CampaignDonationForm(DonationForm):

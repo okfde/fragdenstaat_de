@@ -14,6 +14,7 @@ from django.db.models import Exists, OuterRef
 from django.db.models.functions import RowNumber, Trunc
 from django.urls import reverse
 from django.utils import formats, timezone
+from django.utils.crypto import get_random_string
 from django.utils.formats import date_format, number_format
 from django.utils.functional import cached_property
 from django.utils.http import url_has_allowed_host_and_scheme
@@ -1478,13 +1479,18 @@ class DonationCampaignTheme(models.Model):
         return css
 
 
+def generate_random_token():
+    return get_random_string(12, allowed_chars="abcdefghijklmnopqrstuvwxyz0123456789")
+
+
 def campaign_image(instance=None, filename=None):
     return f"donationcampaigns/{instance.slug}.jpg"
 
 
 class DonationCampaign(models.Model):
     title = models.CharField(max_length=255)
-    slug = models.SlugField(unique=True)
+    token = models.CharField(max_length=12, unique=True, default=generate_random_token)
+    slug = models.SlugField()
     description = models.TextField(blank=True)
     created = models.DateTimeField(default=timezone.now)
     campaign_type = models.CharField(
@@ -1524,10 +1530,18 @@ class DonationCampaign(models.Model):
         return self.title
 
     def get_absolute_url(self):
-        return reverse("fds_donation:campaign", kwargs={"slug": self.slug})
+        return reverse(
+            "fds_donation:campaign", kwargs={"slug": self.slug, "token": self.token}
+        )
 
     def get_url(self):
         return settings.SITE_URL + self.get_absolute_url()
+
+    def get_absolute_edit_url(self):
+        return reverse(
+            "fds_donation:campaign-edit",
+            kwargs={"slug": self.slug, "token": self.token},
+        )
 
     def get_creator_name(self):
         if self.user:
