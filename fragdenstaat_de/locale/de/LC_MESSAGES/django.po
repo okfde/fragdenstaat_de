@@ -73,11 +73,6 @@ msgstr "%(n)s Artikel"
 msgid "%(name)s has not added a signature to their account, so you cannot send a fax."
 msgstr "%(name)s hat keine Unterschrift im Konto hinterlegt, daher können Sie kein Fax senden."
 
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-#, python-format
-msgid "%(newsletter)s"
-msgstr "%(newsletter)s"
-
 #: fragdenstaat_de/fds_cms/templates/fds_cms/social_meta.html
 #, python-format
 msgid "%(site)s helps you to make freedom of information requests to public bodies"
@@ -2294,10 +2289,6 @@ msgstr "Stellen Sie vor Veröffentlichung sicher, dass diese Angaben stimmen. Ni
 msgid "Manage your PayPal subscriptions"
 msgstr "Paypal-Zahlungen verwalten"
 
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "Manage your subscriptions"
-msgstr "Verwalte deine Abos"
-
 #: fragdenstaat_de/fds_cms/models.py
 msgid "Map points template"
 msgstr "Karten-Punkte-Vorlage"
@@ -4032,22 +4023,9 @@ msgid "Unit"
 msgstr "Einheit"
 
 #: fragdenstaat_de/fds_newsletter/admin.py
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
 #: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/unsubscribe.html
 msgid "Unsubscribe"
 msgstr "Abbestellen"
-
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "Unsubscribe completely"
-msgstr "Komplett abbstellen"
-
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "Unsubscribe from this topic"
-msgstr "Thema abbstellen"
-
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "Unsubscribed"
-msgstr "Abbestellt"
 
 #: fragdenstaat_de/fds_newsletter/admin.py
 msgid "Unsubscribed date"
@@ -4283,11 +4261,6 @@ msgstr "Du bist mit einem anderen Konto eingeloggt als das, was mit dem Spenderp
 msgid "You are paying with {method}."
 msgstr "Du nutzt zur Zahlung {method}."
 
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-#, python-format
-msgid "You are subscribed with <strong>%(email)s</strong>."
-msgstr "Du bist mit <strong>%(email)s</strong> abonniert."
-
 #: fragdenstaat_de/fds_donation/forms.py
 msgid "You can add a JPG image to your campaign page."
 msgstr "Du kannst deiner Aktionsseite ein JPG-Bild hinzufügen."
@@ -4319,10 +4292,6 @@ msgstr "Du kannst nur eine Überweisungsspende gleichzeitig auswählen."
 #: fragdenstaat_de/theme/admin.py
 msgid "You can only send to one user at a time."
 msgstr "Sie können mit dieser Aktion nur ein:e Nutzer*in adressieren."
-
-#: fragdenstaat_de/fds_newsletter/templates/fds_newsletter/manage.html
-msgid "You can unsubscribe from these topics:"
-msgstr "Du kannst dich von diesen Themen abmelden:"
 
 #: fragdenstaat_de/fds_donation/views.py
 msgid "You cannot access this donor with the current account."
@@ -5636,6 +5605,10 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "%(name)s: all requests"
 #~ msgstr "%(name)s: alle Informationsfreiheitsanfragen"
+
+#, python-format
+#~ msgid "%(newsletter)s"
+#~ msgstr "%(newsletter)s"
 
 #~ msgid "%(public_body)s answered partially, but denied access to all information on the grounds of %(reason)s."
 #~ msgstr "%(public_body)s hat teilweise geantwortet, hat aber Zugang zu allen angefragten Informationen aus folgendem Grund verweigert: %(reason)s."
@@ -7076,6 +7049,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "Making Requests"
 #~ msgstr "Anfragen stellen"
 
+#~ msgid "Manage your subscriptions"
+#~ msgstr "Verwalte deine Abos"
+
 #~ msgid "Mark as NOT FoI"
 #~ msgstr "Als nicht-IF markieren"
 
@@ -8345,6 +8321,15 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "Unknown Upload Content-Type"
 #~ msgstr "Unbekannter Uploade-Content-Typ"
 
+#~ msgid "Unsubscribe completely"
+#~ msgstr "Komplett abbstellen"
+
+#~ msgid "Unsubscribe from this topic"
+#~ msgstr "Thema abbstellen"
+
+#~ msgid "Unsubscribed"
+#~ msgstr "Abbestellt"
+
 #~ msgid "Unsuccessful Requests"
 #~ msgstr "Abgelehnte Anfragen"
 
@@ -8571,6 +8556,10 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 #~ msgid "You are now logged in."
 #~ msgstr "Sie sind jetzt eingeloggt."
 
+#, python-format
+#~ msgid "You are subscribed with <strong>%(email)s</strong>."
+#~ msgstr "Du bist mit <strong>%(email)s</strong> abonniert."
+
 #~ msgid "You can adjust the amount or frequency of your recurring donation on the detail page."
 #~ msgstr "Du kannst den Betrag oder den Rhythmus Deiner Dauerspende auf der Detailseite anpassen."
 
@@ -8603,6 +8592,9 @@ msgstr "🚨 Warnung zum Spendengeschenk Lagerbestand: {name} ({id})"
 
 #~ msgid "You can suggest a public body for this request."
 #~ msgstr "Sie können eine Behörde für diese Anfrage vorschlagen."
+
+#~ msgid "You can unsubscribe from these topics:"
+#~ msgstr "Du kannst dich von diesen Themen abmelden:"
 
 #~ msgid "You can write a reply by clicking here"
 #~ msgstr "Um eine Antwort an die Behörde zu schreiben, klicken Sie hier"
