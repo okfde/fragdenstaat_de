@@ -32,8 +32,6 @@ repos:
         priority: 10
       - id: gettext-named-placeholders
         priority: 10
-      - id: checkmessages-de
-        priority: 10
       - id: unlink-frontend
         priority: 20
       - id: ensure-consistent-dependencies

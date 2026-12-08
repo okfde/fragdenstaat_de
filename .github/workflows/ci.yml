@@ -11,8 +11,6 @@ jobs:
         with:
           cache: true
       - uses: j178/prek-action@v1
-        env:
-          SKIP: checkmessages-de
 
   test:
     runs-on: ubuntu-latest
