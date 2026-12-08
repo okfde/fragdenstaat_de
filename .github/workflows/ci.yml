@@ -38,7 +38,6 @@ jobs:
           uv sync --locked
           playwright install --with-deps chromium
       - name: Check German translations are up to date
-        if: matrix.python-version == '3.13'
         run: |
           make checkmessagesde
           git diff --exit-code -- '**/django.po'
