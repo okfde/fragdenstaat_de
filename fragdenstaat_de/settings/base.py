@@ -21,6 +21,42 @@ def env(key, default=None):
 
 THEME_ROOT = Path(__file__).resolve().parent.parent
 
+CKEDITOR_TOOLBAR_CMS = [
+    ["Undo", "Redo"],
+    ["CMSPlugins"],
+    ["Format", "Styles", "FontSize"],
+    ["PasteText", "PasteFromWord"],
+    ["Maximize"],
+    "/",
+    [
+        "Bold",
+        "Italic",
+        "Underline",
+        "Strike",
+        "-",
+        "Subscript",
+        "Superscript",
+        "-",
+        "RemoveFormat",
+    ],
+    ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
+    ["HorizontalRule"],
+    ["NumberedList", "BulletedList"],
+    [
+        "Outdent",
+        "Indent",
+        "-",
+        # "figureblockquote",
+        "-",
+        "Link",
+        "Unlink",
+        "-",
+        "Table",
+        "CreateDiv",
+    ],
+    ["ShowBlocks", "Source"],
+]
+
 
 class FragDenStaatBase(German, Base):
     ROOT_URLCONF = "fragdenstaat_de.theme.urls"
@@ -368,40 +404,11 @@ class FragDenStaatBase(German, Base):
         "language": "{{ language }}",
         "skin": "moono-lisa",
         "toolbar": "CMS",
-        "toolbar_CMS": [
-            ["Undo", "Redo"],
-            ["CMSPlugins"],
-            ["Format", "Styles", "FontSize"],
-            ["PasteText", "PasteFromWord"],
-            ["Maximize"],
-            "/",
-            [
-                "Bold",
-                "Italic",
-                "Underline",
-                "Strike",
-                "-",
-                "Subscript",
-                "Superscript",
-                "-",
-                "RemoveFormat",
-            ],
-            ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
-            ["HorizontalRule"],
-            ["NumberedList", "BulletedList"],
-            [
-                "Outdent",
-                "Indent",
-                "-",
-                # "figureblockquote",
-                "-",
-                "Link",
-                "Unlink",
-                "-",
-                "Table",
-                "CreateDiv",
-            ],
-            ["ShowBlocks", "Source"],
+        "toolbar_CMS": CKEDITOR_TOOLBAR_CMS,
+        # Used by HTMLFields outside CMS placeholders (e.g. blog article teaser).
+        # CMSPlugins only works inside a placeholder.
+        "toolbar_HTMLField": [
+            group for group in CKEDITOR_TOOLBAR_CMS if group != ["CMSPlugins"]
         ],
         "toolbarCanCollapse": False,
         "extraPlugins": "autocorrect,figureblockquote",
