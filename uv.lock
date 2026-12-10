@@ -2136,7 +2136,7 @@ dev = [
 [[package]]
 name = "froide"
 version = "6.0.0"
-source = { git = "https://github.com/okfde/froide.git?rev=main#5ff1610049e14b884b561ba0f63d13f2849ae396" }
+source = { git = "https://github.com/okfde/froide.git?rev=main#76f81b7c304efca89f56c4f7a56a6c2dc727f4e3" }
 dependencies = [
     { name = "celery" },
     { name = "channels" },
@@ -2239,7 +2239,7 @@ source = { git = "https://github.com/okfde/froide-exam.git?rev=main#eae1c70cf50b
 [[package]]
 name = "froide-fax"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/froide-fax.git?rev=main#0090086ad20d177ff48da3aca8bc6e8706729c4f" }
+source = { git = "https://github.com/okfde/froide-fax.git?rev=main#f3dbc9492512a72c6ddaa2411938651189ebdb6d" }
 dependencies = [
     { name = "django" },
     { name = "froide" },
