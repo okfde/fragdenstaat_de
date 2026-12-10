@@ -19,6 +19,7 @@ dependencies: backend_dependencies frontend_dependencies
 commitdependencies: dependencies
 	git add uv.lock pnpm-lock.yaml
 	git commit -m "Update dependencies"
+	./devsetup.sh link_frontend_repos
 
 MAKEMESSAGES_OPTS = --ignore public --ignore froide-env --ignore node_modules --ignore htmlcov --ignore src --add-location file --no-wrap --sort-output --keep-header
 MAKEMESSAGES_EXTRA_OPTS =
