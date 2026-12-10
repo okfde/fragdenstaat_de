@@ -2239,7 +2239,7 @@ source = { git = "https://github.com/okfde/froide-exam.git?rev=main#eae1c70cf50b
 [[package]]
 name = "froide-fax"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/froide-fax.git?rev=main#00736c62ad44403a16240ea78289c9ff05c22cbf" }
+source = { git = "https://github.com/okfde/froide-fax.git?rev=main#0090086ad20d177ff48da3aca8bc6e8706729c4f" }
 dependencies = [
     { name = "django" },
     { name = "froide" },
