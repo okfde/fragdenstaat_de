@@ -2136,7 +2136,7 @@ dev = [
 [[package]]
 name = "froide"
 version = "6.0.0"
-source = { git = "https://github.com/okfde/froide.git?rev=main#514b2be37c6fa7f9fe70a97e55d04a6b108940b0" }
+source = { git = "https://github.com/okfde/froide.git?rev=main#5ff1610049e14b884b561ba0f63d13f2849ae396" }
 dependencies = [
     { name = "celery" },
     { name = "channels" },
@@ -2190,7 +2190,7 @@ dependencies = [
 [[package]]
 name = "froide-campaign"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/froide-campaign.git?rev=main#d19cb50cc53bb16a52b75973f516d8ec2c64d1c7" }
+source = { git = "https://github.com/okfde/froide-campaign.git?rev=main#83f9526be2df4202305ca18927bce51a63f19c3d" }
 dependencies = [
     { name = "django" },
     { name = "django-admin-sortable2" },
@@ -2252,7 +2252,7 @@ dependencies = [
 [[package]]
 name = "froide-food"
 version = "0.0.1"
-source = { git = "https://github.com/okfde/froide-food.git?rev=main#d153a06f0c1ef986009891804d5b22b3c3f1efef" }
+source = { git = "https://github.com/okfde/froide-food.git?rev=main#50b508eabae40b40c6767284e7a651e660e752ad" }
 dependencies = [
     { name = "django-amenities" },
     { name = "geopy" },

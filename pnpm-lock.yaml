@@ -217,16 +217,16 @@ importers:
         version: 4.7.0
       froide:
         specifier: github:okfde/froide
-        version: https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3)
+        version: https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3)
       froide_campaign:
         specifier: github:okfde/froide-campaign
-        version: https://codeload.github.com/okfde/froide-campaign/tar.gz/d19cb50cc53bb16a52b75973f516d8ec2c64d1c7(froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3)
+        version: https://codeload.github.com/okfde/froide-campaign/tar.gz/83f9526be2df4202305ca18927bce51a63f19c3d(froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3)
       froide_exam:
         specifier: github:okfde/froide-exam
         version: https://codeload.github.com/okfde/froide-exam/tar.gz/eae1c70cf50b732b0c5b843ddf589a382d06e235
       froide_food:
         specifier: github:okfde/froide-food
-        version: https://codeload.github.com/okfde/froide-food/tar.gz/d153a06f0c1ef986009891804d5b22b3c3f1efef(@types/leaflet@1.9.23)(froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3)
+        version: https://codeload.github.com/okfde/froide-food/tar.gz/50b508eabae40b40c6767284e7a651e660e752ad(@types/leaflet@1.9.23)(froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3)
       froide_legalaction:
         specifier: github:okfde/froide-legalaction
         version: https://codeload.github.com/okfde/froide-legalaction/tar.gz/d8ac87b1543b6e7ac5758d6ffce16faa216eba73
@@ -1828,12 +1828,12 @@ packages:
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
-  froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0:
-    resolution: {gitHosted: true, integrity: sha512-zaB5AX6q/KOoBOk4XgUrN46qjLb3Lx1QXLqdB5AsrYcFijbJ6smuJMrwam/5Nn2vYU/30VCmfWFKxfMyVFm1hw==, tarball: https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0}
+  froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396:
+    resolution: {gitHosted: true, integrity: sha512-xSyjxMxHOBzO+Lrxxqkklp6Ht5m/JAHRfPbD4XXu6oOZSw4oR4QZ3n4sG4JGvJF8qk6o2YCpUN9vBMxa31lZcA==, tarball: https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396}
     version: 6.0.0
 
-  froide_campaign@https://codeload.github.com/okfde/froide-campaign/tar.gz/d19cb50cc53bb16a52b75973f516d8ec2c64d1c7:
-    resolution: {gitHosted: true, integrity: sha512-Ed1zSN5vFeFKgwVtexByW2r6nSpvWipP5dMqpzCVfGWp7b3UnPdBECfrpcdwNzVZ3MXZ5AYc22765uE46Kqr2A==, tarball: https://codeload.github.com/okfde/froide-campaign/tar.gz/d19cb50cc53bb16a52b75973f516d8ec2c64d1c7}
+  froide_campaign@https://codeload.github.com/okfde/froide-campaign/tar.gz/83f9526be2df4202305ca18927bce51a63f19c3d:
+    resolution: {gitHosted: true, integrity: sha512-KFpLb5Y1yKMq9Ec4XMYjT84WaybJMU4qDtblCIS6otz8Aapm3kuII7OuWaPXgqdN5Rf/sETQ0kHgNo/OCnWSbw==, tarball: https://codeload.github.com/okfde/froide-campaign/tar.gz/83f9526be2df4202305ca18927bce51a63f19c3d}
     version: 1.0.0
     peerDependencies:
       froide: github:okfde/froide
@@ -1842,8 +1842,8 @@ packages:
     resolution: {gitHosted: true, integrity: sha512-9JDquD4BYwmTSD6V3kEeYNaSD4MgpNpDbgPRDf6ReZar8v/jyOL9qq13Mx0g9u7/mZG91DDZ7Tp3o462qHBXlw==, tarball: https://codeload.github.com/okfde/froide-exam/tar.gz/eae1c70cf50b732b0c5b843ddf589a382d06e235}
     version: 1.0.0
 
-  froide_food@https://codeload.github.com/okfde/froide-food/tar.gz/d153a06f0c1ef986009891804d5b22b3c3f1efef:
-    resolution: {gitHosted: true, integrity: sha512-f0ESRsFC++rYRe6QB5JnVi4XRjMPTnzFb7q79fIggYUyd8z7RBdBV60IlVQHdGZAt0DLZEjC3B9FwIu+ILOTAw==, tarball: https://codeload.github.com/okfde/froide-food/tar.gz/d153a06f0c1ef986009891804d5b22b3c3f1efef}
+  froide_food@https://codeload.github.com/okfde/froide-food/tar.gz/50b508eabae40b40c6767284e7a651e660e752ad:
+    resolution: {gitHosted: true, integrity: sha512-9lt5qKdg9CatZJxT6jVdir4PmFd3YtZFSsNVehN2MeMBJ1OMK2lBNshtqTqqgLSRq/PIFTHbWiPJJ+/N12z6zw==, tarball: https://codeload.github.com/okfde/froide-food/tar.gz/50b508eabae40b40c6767284e7a651e660e752ad}
     version: 1.0.0
     peerDependencies:
       froide: github:okfde/froide
@@ -4442,7 +4442,7 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
-  froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3):
+  froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3):
     dependencies:
       '@hey-api/openapi-ts': 0.99.0(typescript@5.9.3)
       '@okfde/filingcabinet': https://codeload.github.com/okfde/django-filingcabinet/tar.gz/2492bb294dbe1a01ae9cc8baec4a25aa7f4980ec(typescript@5.9.3)
@@ -4488,13 +4488,13 @@ snapshots:
       - universal-cookie
       - worker-loader
 
-  froide_campaign@https://codeload.github.com/okfde/froide-campaign/tar.gz/d19cb50cc53bb16a52b75973f516d8ec2c64d1c7(froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3):
+  froide_campaign@https://codeload.github.com/okfde/froide-campaign/tar.gz/83f9526be2df4202305ca18927bce51a63f19c3d(froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
       '@turf/bbox': 6.5.0
       '@types/leaflet': 1.9.23
       '@vue-leaflet/vue-leaflet': 0.8.1(leaflet@1.9.4)(vue@3.5.46(typescript@5.9.3))
       deepmerge: 4.3.1
-      froide: https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3)
+      froide: https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3)
       leaflet: 1.9.4
       leaflet.icon.glyph: 0.3.0
       lodash.debounce: 4.0.8
@@ -4505,11 +4505,11 @@ snapshots:
 
   froide_exam@https://codeload.github.com/okfde/froide-exam/tar.gz/eae1c70cf50b732b0c5b843ddf589a382d06e235: {}
 
-  froide_food@https://codeload.github.com/okfde/froide-food/tar.gz/d153a06f0c1ef986009891804d5b22b3c3f1efef(@types/leaflet@1.9.23)(froide@https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3):
+  froide_food@https://codeload.github.com/okfde/froide-food/tar.gz/50b508eabae40b40c6767284e7a651e660e752ad(@types/leaflet@1.9.23)(froide@https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3))(typescript@5.9.3):
     dependencies:
       '@turf/bbox': 6.5.0
       '@vue-leaflet/vue-leaflet': 0.10.1(@types/leaflet@1.9.23)(leaflet@1.9.4)(typescript@5.9.3)
-      froide: https://codeload.github.com/okfde/froide/tar.gz/514b2be37c6fa7f9fe70a97e55d04a6b108940b0(fuse.js@7.5.0)(typescript@5.9.3)
+      froide: https://codeload.github.com/okfde/froide/tar.gz/5ff1610049e14b884b561ba0f63d13f2849ae396(fuse.js@7.5.0)(typescript@5.9.3)
       leaflet: 1.9.4
       vue: 3.5.46(typescript@5.9.3)
       vue3-slide-up-down: 1.2.5(vue@3.5.46(typescript@5.9.3))
