@@ -21,6 +21,42 @@ def env(key, default=None):
 
 THEME_ROOT = Path(__file__).resolve().parent.parent
 
+CKEDITOR_TOOLBAR_CMS = [
+    ["Undo", "Redo"],
+    ["CMSPlugins"],
+    ["Format", "Styles", "FontSize"],
+    ["PasteText", "PasteFromWord"],
+    ["Maximize"],
+    "/",
+    [
+        "Bold",
+        "Italic",
+        "Underline",
+        "Strike",
+        "-",
+        "Subscript",
+        "Superscript",
+        "-",
+        "RemoveFormat",
+    ],
+    ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
+    ["HorizontalRule"],
+    ["NumberedList", "BulletedList"],
+    [
+        "Outdent",
+        "Indent",
+        "-",
+        # "figureblockquote",
+        "-",
+        "Link",
+        "Unlink",
+        "-",
+        "Table",
+        "CreateDiv",
+    ],
+    ["ShowBlocks", "Source"],
+]
+
 
 class FragDenStaatBase(German, Base):
     ROOT_URLCONF = "fragdenstaat_de.theme.urls"
@@ -368,41 +404,11 @@ class FragDenStaatBase(German, Base):
         "language": "{{ language }}",
         "skin": "moono-lisa",
         "toolbar": "CMS",
-        "toolbar_CMS": [
-            ["Undo", "Redo"],
-            ["CMSPlugins", "-"],
-            ["Format", "Styles"],
-            ["TextColor", "BGColor", "-", "PasteText", "PasteFromWord"],
-            # ['Scayt'],
-            ["Maximize", ""],
-            "/",
-            [
-                "Bold",
-                "Italic",
-                "Underline",
-                "Strike",
-                "-",
-                "Subscript",
-                "Superscript",
-                "-",
-                "RemoveFormat",
-            ],
-            ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
-            ["HorizontalRule"],
-            ["NumberedList", "BulletedList"],
-            [
-                "Outdent",
-                "Indent",
-                "-",
-                # "figureblockquote",
-                "-",
-                "Link",
-                "Unlink",
-                "-",
-                "Table",
-                "CreateDiv",
-            ],
-            ["ShowBlocks", "Source"],
+        "toolbar_CMS": CKEDITOR_TOOLBAR_CMS,
+        # Used by HTMLFields outside CMS placeholders (e.g. blog article teaser).
+        # CMSPlugins only works inside a placeholder.
+        "toolbar_HTMLField": [
+            group for group in CKEDITOR_TOOLBAR_CMS if group != ["CMSPlugins"]
         ],
         "toolbarCanCollapse": False,
         "extraPlugins": "autocorrect,figureblockquote",
@@ -415,7 +421,15 @@ class FragDenStaatBase(German, Base):
         "entities": False,
         "stylesSet": "default:/static/js/cms/ckeditor.wysiwyg.js",
         "contentsCss": lazy(static, str)("css/main.css"),
+        # Custom classes not mentioned here are stripped when content is loaded in the editor.
+        "extraAllowedContent": (
+            "span(fs-1,fs-2,fs-3,fs-4,fs-5,fs-6);"
+            "ul(list-arrow,list-inline,list-inline-dash,timeline);"
+            "ol(list-inline,list-inline-dash,timeline);"
+        ),
         "height": "500px",
+        "fontSize_sizes": "Font Size 1/fs-1;Font Size 2/fs-2;Font Size 3/fs-3;Font Size 4/fs-4;Font Size 5/fs-5;Font Size 6/fs-6",
+        "fontSize_style": {"element": "span", "attributes": {"class": "#(size)"}},
     }
 
     DJANGOCMS_PICTURE_TEMPLATES = [("hero", _("Hero")), ("email", _("Email"))]

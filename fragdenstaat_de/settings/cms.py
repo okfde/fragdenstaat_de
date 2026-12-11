@@ -165,59 +165,7 @@ class CMSSettingsMixin:
         "*": {"style"},
     }
     TEXT_EDITOR = "fragdenstaat_de.theme.editor.ckeditor4"
-
-    TEXT_EDITOR_SETTINGS = {
-        "language": "{{ language }}",
-        "skin": "moono-lisa",
-        "toolbar": "CMS",
-        "toolbar_CMS": [
-            ["Undo", "Redo"],
-            ["CMSPlugins", "-"],
-            ["Format", "Styles"],
-            ["TextColor", "BGColor", "-", "PasteText", "PasteFromWord"],
-            # ['Scayt'],
-            ["Maximize", ""],
-            "/",
-            [
-                "Bold",
-                "Italic",
-                "Underline",
-                "Strike",
-                "-",
-                "Subscript",
-                "Superscript",
-                "-",
-                "RemoveFormat",
-            ],
-            ["JustifyLeft", "JustifyCenter", "JustifyRight", "JustifyBlock"],
-            ["HorizontalRule"],
-            ["NumberedList", "BulletedList"],
-            [
-                "Outdent",
-                "Indent",
-                "-",
-                # "figureblockquote",
-                "-",
-                "Link",
-                "Unlink",
-                "-",
-                "Table",
-                "CreateDiv",
-            ],
-            ["ShowBlocks", "Source"],
-        ],
-        "toolbarCanCollapse": False,
-        "extraPlugins": "autocorrect,figureblockquote",
-        "autocorrect_replacementTable": {
-            "...": "…",
-        },
-        "removePlugins": "contextmenu,liststyle,tabletools,tableselection",
-        "autocorrect_doubleQuotes": "„“",
-        "disableNativeSpellChecker": False,
-        "entities": False,
-        "stylesSet": "default:/static/js/cms/ckeditor.wysiwyg.js",
-        "contentsCss": "/static/css/main.css",
-    }
+    TEXT_EDITOR_SETTINGS = FragDenStaatBase.TEXT_EDITOR_SETTINGS
 
     DJANGOCMS_PICTURE_TEMPLATES = [("hero", _("Hero")), ("email", _("Email"))]
 
