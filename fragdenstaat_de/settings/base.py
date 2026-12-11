@@ -422,7 +422,11 @@ class FragDenStaatBase(German, Base):
         "stylesSet": "default:/static/js/cms/ckeditor.wysiwyg.js",
         "contentsCss": lazy(static, str)("css/main.css"),
         # Custom classes not mentioned here are stripped when content is loaded in the editor.
-        "extraAllowedContent": "span(fs-1,fs-2,fs-3,fs-4,fs-5,fs-6);ul(list-arrow,list-inline,list-inline-dash,timeline);ol(list-inline,list-inline-dash,timeline);",
+        "extraAllowedContent": (
+            "span(fs-1,fs-2,fs-3,fs-4,fs-5,fs-6);"
+            "ul(list-arrow,list-inline,list-inline-dash,timeline);"
+            "ol(list-inline,list-inline-dash,timeline);"
+        ),
         "height": "500px",
         "fontSize_sizes": "Font Size 1/fs-1;Font Size 2/fs-2;Font Size 3/fs-3;Font Size 4/fs-4;Font Size 5/fs-5;Font Size 6/fs-6",
         "fontSize_style": {"element": "span", "attributes": {"class": "#(size)"}},
