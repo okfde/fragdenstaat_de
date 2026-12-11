@@ -415,6 +415,8 @@ class FragDenStaatBase(German, Base):
         "entities": False,
         "stylesSet": "default:/static/js/cms/ckeditor.wysiwyg.js",
         "contentsCss": lazy(static, str)("css/main.css"),
+        # Custom classes not mentioned here are stripped when content is loaded in the editor.
+        "extraAllowedContent": "ul(list-arrow,list-inline,timeline);ol(list-inline,timeline);",
         "height": "500px",
     }
 
