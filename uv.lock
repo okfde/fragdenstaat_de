@@ -2136,7 +2136,7 @@ dev = [
 [[package]]
 name = "froide"
 version = "6.0.0"
-source = { git = "https://github.com/okfde/froide.git?rev=main#76f81b7c304efca89f56c4f7a56a6c2dc727f4e3" }
+source = { git = "https://github.com/okfde/froide.git?rev=main#db8e61a87ecc520050d8a13c5d6282af1e25a2e6" }
 dependencies = [
     { name = "celery" },
     { name = "channels" },
