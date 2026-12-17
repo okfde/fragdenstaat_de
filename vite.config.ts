@@ -69,24 +69,6 @@ export default defineConfig(({ mode }) => ({
         ubf: './frontend/javascript/ubf.ts',
         vegacharts: './frontend/javascript/vegacharts.js',
         redact_banner: './frontend/javascript/misc/redact-banner.ts'
-      },
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: 'js/[name]-[hash].js',
-        assetFileNames: (assetInfo) => {
-          // TODO: assetInfo.name is deprecated. Use names instead.
-          if (assetInfo.name?.endsWith('.css')) {
-            return 'css/[name][extname]'
-          } else if (
-            assetInfo.name?.match(/(\.(woff2?|eot|ttf|otf)|font\.svg)(\?.*)?$/)
-          ) {
-            return 'fonts/[name][extname]'
-          } else if (assetInfo.name?.match(/\.(jpg|png|svg|avif)$/)) {
-            return 'img/[name][extname]'
-          }
-
-          return 'js/[name][extname]'
-        }
       }
     }
   },
