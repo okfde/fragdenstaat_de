@@ -111,6 +111,7 @@ dependencies = [
   "pytesseract>=0.3.13",
 ]
 
+
 [project.optional-dependencies]
 production = [
   "gunicorn",
@@ -149,7 +150,10 @@ dev = [
 ]
 
 [tool.uv]
-override-dependencies = ["numpy<2.4.0"]
+override-dependencies = [
+  "numpy<2.4.0",
+  "froide @ git+https://github.com/okfde/froide.git@krmax44/i18n-frontend",
+]
 
 [build-system]
 requires = ["setuptools"]
