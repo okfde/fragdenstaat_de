@@ -45,7 +45,7 @@ class TaggedEvent(TaggedItemBase):
 
 
 class Event(models.Model):
-    title = models.CharField(_("Title"), max_length=50)
+    title = models.CharField(_("Title"), max_length=70)
     slug = models.SlugField(_("Slug"), unique=True)
     description = models.CharField(
         _("Description"),
