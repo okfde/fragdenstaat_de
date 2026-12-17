@@ -291,7 +291,7 @@ class MailingAdmin(MailingAdminMixin, admin.ModelAdmin):
     def save_related(self, request, form, formsets, change):
         super().save_related(request, form, formsets, change)
         obj = form.instance
-        if not change or not obj.ready:
+        if not change and not obj.ready:
             # We are adding or still changing
             if obj.newsletter and obj.newsletter.default_segment:
                 obj.segments.add(obj.newsletter.default_segment)
