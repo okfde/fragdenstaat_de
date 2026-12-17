@@ -28,3 +28,11 @@ table,
 .list-arrow > li::before {
   content: '→ ';
 }
+
+.list-inline > li {
+  display: inline-block;
+}
+
+.list-inline-dash > li:not(:last-child)::after {
+  content: '\00a0–';
+}

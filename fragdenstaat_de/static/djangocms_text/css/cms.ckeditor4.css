@@ -32,12 +32,11 @@ div.cms .cms-more-buttons a.cms-btn.cms-edit-toggle {
     padding-left: 5px !important;
 }
 
-/* make dropdow larger */
+/* make dropdown larger */
 .cke_combopanel,
 .cke_panel {
     min-width: 200px !important;
 }
-
 
 
 /* add / edit plugin modal */
@@ -89,8 +88,7 @@ div.cms .cms-more-buttons a.cms-btn.cms-edit-toggle {
 /* scrollable dropdowns on touch */
 .cke_panel {
     overflow-y: auto !important;
-    height: auto !important;
-    max-height: 300px !important;
+    height: 300px !important;
 
     -webkit-overflow-scrolling: touch !important;
 }

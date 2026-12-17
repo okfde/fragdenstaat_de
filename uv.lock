@@ -1460,7 +1460,7 @@ wheels = [
 
 [[package]]
 name = "djangocms-text"
-version = "1.0.2"
+version = "1.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lxml" },
@@ -1468,9 +1468,9 @@ dependencies = [
     { name = "packaging" },
     { name = "pillow" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/72/cf/f0cafb90c23092d1e950ae3eb9739464e501677b36243d6a506f8be7bfcd/djangocms_text-1.0.2.tar.gz", hash = "sha256:26f8cef53f7b1396ed76ccf1ec1b479d3ad160276a5b72202282a5407a743638", size = 2242713, upload-time = "2026-10-15T12:08:58.664Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/10/02/f2e3c8803ad83da2cd47fb3137d921e8140975f2161802fc4ce76380d986/djangocms_text-1.1.1.tar.gz", hash = "sha256:39cc0586fb51b93146f0111374162007fb922697b2ab7e58a73a35afa03cfa49", size = 2468957, upload-time = "2026-12-11T09:33:39.776Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/68/bf/1f5bb3039be5a507fda9a775dc6061970dde9366385a4395a0cb8642b884/djangocms_text-1.0.2-py3-none-any.whl", hash = "sha256:9bbd1fef41ca280fc5e0c506875cf1ddbd084dafb6d1a4dd7f15ff85635fbe68", size = 2781930, upload-time = "2026-10-15T12:08:56.769Z" },
+    { url = "https://files.pythonhosted.org/packages/89/31/d97d54d2cccca772892f66570f3492611bde99a69f1d7df29f94ab3ab035/djangocms_text-1.1.1-py3-none-any.whl", hash = "sha256:a785df4dadc13c8e5f1acc32eadb5a9a1ba5ea65727a507fcb95b19d1491cbec", size = 3011356, upload-time = "2026-12-11T09:33:38.138Z" },
 ]
 
 [[package]]
@@ -2039,7 +2039,7 @@ requires-dist = [
     { name = "djangocms-icon", specifier = ">=2.1.0" },
     { name = "djangocms-link", specifier = ">=5.0.1" },
     { name = "djangocms-picture", specifier = ">=4.1.1" },
-    { name = "djangocms-text", specifier = ">=1.0.1,<2" },
+    { name = "djangocms-text", specifier = ">=1.1.1,<2" },
     { name = "djangocms-transfer", specifier = ">=2.0.1" },
     { name = "djangocms-versioning", specifier = ">=2.5.1" },
     { name = "djangocms-video", specifier = ">=3.1.0" },

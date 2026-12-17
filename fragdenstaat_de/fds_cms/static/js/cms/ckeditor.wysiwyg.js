@@ -15,14 +15,9 @@
 /* global CKEDITOR */
 
 CKEDITOR.allElements = ['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div'];
+CKEDITOR.headings = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6'];
 CKEDITOR.stylesSet.add('default', [
     /* Block Styles */
-    // { 'name': 'Text Left', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-left' }},
-    // { 'name': 'Text Center', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-center' }},
-    // { 'name': 'Text Right', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-right' }},
-    // { 'name': 'Text Justify', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-justify' }},
-    // { 'name': 'Text NoWrap', 'element': CKEDITOR.allElements, 'attributes': { 'class': 'text-nowrap' }},
-
     { 'name': 'Link-Button Primary', 'element': 'a', 'attributes': { 'class': 'btn btn-primary' }},
     { 'name': 'Link-Button Success', 'element': 'a', 'attributes': { 'class': 'btn btn-success' }},
     { 'name': 'Link-Button Info', 'element': 'a', 'attributes': { 'class': 'btn btn-info' }},
@@ -30,6 +25,7 @@ CKEDITOR.stylesSet.add('default', [
     { 'name': 'Link-Button Danger', 'element': 'a', 'attributes': { 'class': 'btn btn-danger' }},
     { 'name': 'Link-Button Light', 'element': 'a', 'attributes': { 'class': 'btn btn-light' }},
     { 'name': 'Link-Button Dark', 'element': 'a', 'attributes': { 'class': 'btn btn-dark' }},
+    { 'name': 'Action Link', 'element': 'a', 'attributes': { 'class': 'action-link'}},
 
     { 'name': 'Spacer', 'element': 'div', 'attributes': { 'class': 'mt-3 mb-3' }},
 
@@ -40,6 +36,7 @@ CKEDITOR.stylesSet.add('default', [
     { 'name': 'List Unstyled', 'element': ['ul', 'ol'], 'attributes': { 'class': 'list-unstyled' }},
     { 'name': 'List Timeline', 'element': ['ul', 'ol'], 'attributes': { 'class': 'timeline' }},
     { 'name': 'List Inline', 'element': ['ul', 'ol'], 'attributes': { 'class': 'list-inline' }},
+    { 'name': 'List Inline Dash', 'element': ['ul', 'ol'], 'attributes': { 'class': 'list-inline list-inline-dash' }},
     { 'name': 'List Arrow', 'element': ['ul'], 'attributes': { 'class': 'list-arrow' }},
     { 'name': 'Horizontal Description', 'element': 'dl', 'attributes': { 'class': 'dl-horizontal' }},
 
@@ -67,6 +64,7 @@ CKEDITOR.stylesSet.add('default', [
     { 'name': 'Text Dark', 'element': 'span', 'attributes': { 'class': 'text-dark' }},
     { 'name': 'Text Muted', 'element': 'span', 'attributes': { 'class': 'text-muted' }},
     { 'name': 'Text White', 'element': 'span', 'attributes': { 'class': 'text-white bg-dark' }},
+    { 'name': 'Font Weight Light', 'element': 'span', 'attributes': { 'class': 'fw-light' }},
 
     /* Div Styles */
     { 'name': 'Block Primary', 'element': 'div', 'attributes': { 'class': 'p-3 mb-2 bg-primary text-white' }},
@@ -82,7 +80,19 @@ CKEDITOR.stylesSet.add('default', [
     { 'name': 'Pull Left', 'element': 'div', 'attributes': { 'class': 'pull-left' }},
     { 'name': 'Pull Right', 'element': 'div', 'attributes': { 'class': 'pull-right' }},
 
-    { 'name': 'Blockquote Reverse', 'element': 'blockquote', 'attributes': { 'class': 'blockquote-reverse' }}
+    { 'name': 'Blockquote Reverse', 'element': 'blockquote', 'attributes': { 'class': 'blockquote-reverse' }},
+
+    /* Heading Styles */
+    { 'name': 'Heading Size 1', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h1' }},
+    { 'name': 'Heading Size 2', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h2' }},
+    { 'name': 'Heading Size 3', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h3' }},
+    { 'name': 'Heading Size 4', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h4' }},
+    { 'name': 'Heading Size 5', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h5' }},
+    { 'name': 'Heading Size 6', 'element': CKEDITOR.headings, 'attributes': { 'class': 'h6' }},
+    { 'name': 'Heading Display 1', 'element': ['h1'], 'attributes': { 'class': 'display-1' }},
+    { 'name': 'Heading Display 2', 'element': ['h2'], 'attributes': { 'class': 'display-2' }},
+    { 'name': 'Heading Display 3', 'element': ['h3'], 'attributes': { 'class': 'display-3' }},
+    { 'name': 'Heading Visually Hidden', 'element': CKEDITOR.headings, 'attributes': { 'class': 'visually-hidden' }}
 ]);
 
 /*
