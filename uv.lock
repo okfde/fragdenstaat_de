@@ -7,7 +7,10 @@ resolution-markers = [
 ]
 
 [manifest]
-overrides = [{ name = "numpy", specifier = "<2.4.0" }]
+overrides = [
+    { name = "froide", git = "https://github.com/okfde/froide.git?rev=krmax44%2Fi18n-frontend" },
+    { name = "numpy", specifier = "<2.4.0" },
+]
 
 [[package]]
 name = "aiofiles"
@@ -2136,7 +2139,7 @@ dev = [
 [[package]]
 name = "froide"
 version = "6.0.0"
-source = { git = "https://github.com/okfde/froide.git?rev=main#db8e61a87ecc520050d8a13c5d6282af1e25a2e6" }
+source = { git = "https://github.com/okfde/froide.git?rev=krmax44%2Fi18n-frontend#d6d0586488617303cb9ebf2810a9e9b70fda4722" }
 dependencies = [
     { name = "celery" },
     { name = "channels" },

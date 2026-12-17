@@ -5,6 +5,7 @@ import vue from '@vitejs/plugin-vue'
 import devManifest from 'vite-plugin-dev-manifest'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
 import autoprefixer from 'autoprefixer'
+import vuepo from '@vuepo/core/vite-plugin'
 
 const __dirname = url.fileURLToPath(new URL('.', import.meta.url))
 const outputDir = resolve(__dirname, 'build')
@@ -68,24 +69,6 @@ export default defineConfig(({ mode }) => ({
         ubf: './frontend/javascript/ubf.ts',
         vegacharts: './frontend/javascript/vegacharts.js',
         redact_banner: './frontend/javascript/misc/redact-banner.ts'
-      },
-      output: {
-        entryFileNames: '[name].js',
-        chunkFileNames: 'js/[name]-[hash].js',
-        assetFileNames: (assetInfo) => {
-          // TODO: assetInfo.name is deprecated. Use names instead.
-          if (assetInfo.name?.endsWith('.css')) {
-            return 'css/[name][extname]'
-          } else if (
-            assetInfo.name?.match(/(\.(woff2?|eot|ttf|otf)|font\.svg)(\?.*)?$/)
-          ) {
-            return 'fonts/[name][extname]'
-          } else if (assetInfo.name?.match(/\.(jpg|png|svg|avif)$/)) {
-            return 'img/[name][extname]'
-          }
-
-          return 'js/[name][extname]'
-        }
       }
     }
   },
@@ -97,6 +80,9 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     vue(),
     devManifest(),
+    vuepo({
+      dependencies: [{ package: 'froide', localeDir: 'frontend/locale' }]
+    }),
     mode === 'production' &&
       sentryVitePlugin({
         telemetry: false
